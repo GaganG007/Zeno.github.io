@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { gunzipSync } from "node:zlib";
 
 const root = path.resolve("zeno-pages-site");
 const app = path.join(root, "app");
@@ -42,7 +43,7 @@ try {
 
   if (!String(manifest.version || "").includes("task-contrast-schedule")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("efece6")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v20-sidebar-centering")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v21-project-workspace-2")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js"')) fail("Experience layer script not linked.");
@@ -111,7 +112,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.4.3-SIDEBAR-CENTER"')) fail("App build tag does not match the goal repeat UI release.");
+  if (!html.includes('content="ZENO-V1.4.4-PROJECT-WORKSPACE-2.0"')) fail("App build tag does not match the goal repeat UI release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -182,6 +183,23 @@ try {
     fail("The legacy grayscale flame animation is still enabled.");
   }
   pass("ZENO 1.4.0 form layout, bounded repeat-until, card contrast and checkbox behavior are covered.");
+
+  const workspaceJs = gunzipSync(fs.readFileSync(path.join(app, "js", "project-workspace-v12.js.gz"))).toString("utf8");
+  const workspaceCss = gunzipSync(fs.readFileSync(path.join(app, "css", "project-workspace-v12.css.gz"))).toString("utf8");
+  if (!html.includes('id="taskWorkspaceFields"') ||
+      !html.includes('src="js/project-workspace-v12-loader.js"') ||
+      !appJs.includes("window.__ZENO_READY__") ||
+      !appJs.includes("boardStatus:scope==='goal'") ||
+      !appJs.includes("milestones:[]") ||
+      !appJs.includes("[5,6,7,8,9].includes(parsed.version)") ||
+      !workspaceJs.includes("function renderProjectBoardV12") ||
+      !workspaceJs.includes("function renderProjectMilestonesV12") ||
+      !workspaceJs.includes("function v12WouldCycle") ||
+      !workspaceCss.includes(".v12-kanban-board") ||
+      !workspaceCss.includes(".v12-milestone-list")) {
+    fail("V1.2 workspace, board/checklist/dependency persistence, milestones or backup compatibility is missing.");
+  }
+  pass("ZENO V1.2 Project Workspace, task workflow, milestones and backup compatibility are covered.");
 
 
 

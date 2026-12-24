@@ -16,7 +16,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const appLocale=()=>{const value=data?.settings?.locale||'auto';if(value==='auto')return navigator.language||'en-US';try{new Intl.DateTimeFormat(value).format(new Date());return value;}catch{return navigator.language||'en-US';}};
 const dateLabel=(k,opts={weekday:'short',month:'short',day:'numeric'})=>parseDate(k).toLocaleDateString(appLocale(),opts);
-const defaultData=()=>({version:8,projects:[],goals:[],tasks:[],occurrences:[],focusSessions:[],notes:[],activity:[],tombstones:[],settings:{timeZone:'auto',locale:'auto',weekStart:'auto'}});
+const defaultData=()=>({version:9,projects:[],goals:[],tasks:[],occurrences:[],focusSessions:[],notes:[],activity:[],milestones:[],tombstones:[],settings:{timeZone:'auto',locale:'auto',weekStart:'auto'}});
 let data=defaultData(),db=null,dbMode='checking',currentView='home',selectedDate=today(),viewMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),selectedProjectId='',timer={duration:1500,left:1500,running:false,interval:null},toastTimer=null,confirmAction=null,chartMode='line';
 let insightMetric='tasks',insightRange=30,draggedOccurrenceId='',draggedGoalTaskId='',undoSnapshot=null,undoTimer=null,undoTimerState=null;
 let renderBezierLineChart;timer.elapsedSeconds=0;timer.startedAt=null;timer.startDate=today();timer.taskId='';timer.sessionId='';
@@ -257,8 +257,8 @@ function resetTimer(){const elapsed=currentTimerElapsed();undoSnapshot=null;clea
 function setTimerPreset(minutes){if(timer.running){toast('Pause the timer before changing its duration.');return;}if(currentTimerElapsed()>=5&&currentTimerElapsed()<timer.duration){toast('Finish & save or reset the current session before changing its duration.');return;}timer.duration=clamp(minutes,1,720)*60;timer.elapsedSeconds=0;timer.sessionId='';timer.taskId='';timer.startDate=today();clearTimerState();$('customHours').value=String(Math.floor(minutes/60));$('customMinutes').value=String(minutes%60);document.querySelectorAll('[data-minutes]').forEach(b=>b.classList.toggle('active',Number(b.dataset.minutes)===minutes));updateTimerDisplay();}
 function setCustomTimer(){if(timer.running){toast('Pause the timer before changing its duration.');return;}if(currentTimerElapsed()>=5&&currentTimerElapsed()<timer.duration){toast('Finish & save or reset the current session before changing its duration.');return;}const enteredHours=Math.max(0,parseInt($('customHours').value||'0',10)||0),enteredMinutes=Math.max(0,parseInt($('customMinutes').value||'0',10)||0),rawTotal=enteredHours*60+enteredMinutes;if(rawTotal<1){toast('Choose a duration of at least 1 minute.');return;}const total=clamp(rawTotal,1,720),hours=Math.floor(total/60),minutes=total%60;$('customHours').value=String(hours);$('customMinutes').value=String(minutes);timer.duration=total*60;timer.elapsedSeconds=0;timer.sessionId='';timer.taskId='';timer.startDate=today();clearTimerState();document.querySelectorAll('[data-minutes]').forEach(b=>b.classList.remove('active'));updateTimerDisplay();toast(total<rawTotal?'Custom focus capped at 12 hours.':`Custom focus set to ${total} minutes.`);}
 function restoreTimerState(){let saved=null;try{saved=JSON.parse(localStorage.getItem('zeno.focus.timer')||'null');}catch{}if(!saved||!Number.isFinite(+saved.duration))return;timer.duration=clamp(+saved.duration,60,43200);timer.elapsedSeconds=clamp(+saved.elapsedSeconds||0,0,timer.duration);timer.running=!!saved.running&&!!saved.startedAt;timer.startedAt=timer.running?+saved.startedAt:null;timer.startDate=validDate(saved.startDate)?saved.startDate:today();timer.taskId=String(saved.taskId||'');timer.sessionId=String(saved.sessionId||'');if(timer.running){if(currentTimerElapsed()>=timer.duration){timer.elapsedSeconds=timer.duration;timer.running=false;timer.startedAt=null;finishTimer(true);}else timer.interval=setInterval(timerTick,500);}updateTimerDisplay();}
-function exportBackup(){const payload={...data,version:6,exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`zeno-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Zeno backup downloaded.');}
-function importBackup(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(![5,6].includes(parsed.version))throw new Error('Unsupported backup version');const restored=cleanState(parsed);askConfirm('Restore this backup and replace the current Zeno data?',async()=>{data=restored;await persist();selectedProjectId='';render();toast('Backup restored.');});}catch(e){console.error(e);toast('This is not a supported Zeno backup.');}finally{$('restoreInput').value='';}};reader.onerror=()=>toast('Could not read backup.');reader.readAsText(file);}
+function exportBackup(){const payload={...data,version:9,exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`zeno-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Zeno backup downloaded.');}
+function importBackup(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(![5,6,7,8,9].includes(parsed.version))throw new Error('Unsupported backup version');const restored=cleanState(parsed);askConfirm('Restore this backup and replace the current Zeno data?',async()=>{data=restored;await persist();selectedProjectId='';render();toast('Backup restored.');});}catch(e){console.error(e);toast('This is not a supported Zeno backup.');}finally{$('restoreInput').value='';}};reader.onerror=()=>toast('Could not read backup.');reader.readAsText(file);}
 function wireZeno(){
  $('taskScope').addEventListener('change',updateTaskScopeFields);
  function setCustomFocus(){return setCustomTimer();}
@@ -614,7 +614,10 @@ saveTask=async function(e){
     estimate:clamp(+$('taskEstimate').value||0,0,1440),
     weight:scope==='goal'?clamp(+$('taskWeight').value||1,1,10):1,
     pinned:old?!!old.pinned:false,
-    notes:$('taskNotes').value.trim()
+    notes:$('taskNotes').value.trim(),
+    boardStatus:scope==='goal'?($('taskBoardStatus')?.value||old?.boardStatus||'todo'):'todo',
+    checklist:scope==='goal'?(()=>{const lines=String($('taskChecklist')?.value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,40),used=new Set();return lines.map(text=>{const previous=(old?.checklist||[]).find(item=>item.text===text&&!used.has(item.id));if(previous)used.add(previous.id);return{id:previous?.id||uid(),text:text.slice(0,180),done:!!previous?.done};});})():[],
+    dependsOn:scope==='goal'?[...($('taskDependsOn')?.selectedOptions||[])].map(option=>option.value).filter(Boolean):[]
   };
   if(old){
     const ok=await commit(()=>{
@@ -947,5 +950,36 @@ $('taskDeadline').addEventListener('input',()=>updateTaskScheduleFieldsV140('dea
 $('taskRepeat').addEventListener('change',()=>updateTaskScheduleFieldsV140('repeat'));
 $('taskWeekdays').addEventListener('change',()=>updateTaskScheduleFieldsV140('weekdays'));
 
-wire();wireZeno();wireEnhancements();wireZenoUnified();applyWallpaper(currentView);initialise().then(()=>{restoreTimerState();renderCommandCentre();renderFocusTarget();renderHomePreviews();});
+Object.defineProperties(window,{
+ '$':{configurable:true,get:()=> $},
+ data:{configurable:true,get:()=>data},
+ cleanState:{configurable:true,get:()=>cleanState,set:value=>{cleanState=value;}},
+ projectById:{configurable:true,get:()=>projectById},
+ goalById:{configurable:true,get:()=>goalById},
+ taskById:{configurable:true,get:()=>taskById},
+ goalsForProject:{configurable:true,get:()=>goalsForProject},
+ projectProgress:{configurable:true,get:()=>projectProgress},
+ goalMarkup:{configurable:true,get:()=>goalMarkup},
+ projectMarkup:{configurable:true,get:()=>projectMarkup},
+ empty:{configurable:true,get:()=>empty},
+ esc:{configurable:true,get:()=>esc},
+ today:{configurable:true,get:()=>today},
+ validDate:{configurable:true,get:()=>validDate},
+ uid:{configurable:true,get:()=>uid},
+ dateLabel:{configurable:true,get:()=>dateLabel},
+ appLocale:{configurable:true,get:()=>appLocale},
+ commit:{configurable:true,get:()=>commit},
+ toast:{configurable:true,get:()=>toast},
+ askConfirm:{configurable:true,get:()=>askConfirm},
+ setView:{configurable:true,get:()=>setView},
+ createNewNote:{configurable:true,get:()=>createNewNote},
+ selectedProjectId:{configurable:true,get:()=>selectedProjectId,set:value=>{selectedProjectId=value;}},
+ selectedNoteId:{configurable:true,get:()=>selectedNoteId,set:value=>{selectedNoteId=value;}},
+ renderProjects:{configurable:true,get:()=>renderProjects,set:value=>{renderProjects=value;}},
+ openTaskEditor:{configurable:true,get:()=>openTaskEditor,set:value=>{openTaskEditor=value;}},
+ updateTaskScopeFields:{configurable:true,get:()=>updateTaskScopeFields,set:value=>{updateTaskScopeFields=value;}},
+ saveTask:{configurable:true,get:()=>saveTask,set:value=>{saveTask=value;}},
+ saveProject:{configurable:true,get:()=>saveProject,set:value=>{saveProject=value;}}
+});
+wire();wireZeno();wireEnhancements();wireZenoUnified();applyWallpaper(currentView);window.__ZENO_READY__=initialise().then(()=>{restoreTimerState();renderCommandCentre();renderFocusTarget();renderHomePreviews();});
 })();

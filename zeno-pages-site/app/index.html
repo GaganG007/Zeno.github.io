@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#EFECE6">
-<meta name="zeno-build" content="ZENO-V1.4.3-SIDEBAR-CENTER">
+<meta name="zeno-build" content="ZENO-V1.4.4-PROJECT-WORKSPACE-2.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/zeno-desktop-192-v1-1-3.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icons/zeno-desktop-180-v1-1-3.png" sizes="180x180">
@@ -263,6 +263,13 @@
     <label class="field-label" for="taskNotes">Notes (optional)</label>
     <textarea class="textarea" id="taskNotes" maxlength="500" placeholder="Add context or a reminder"></textarea>
   </div>
+  <div class="project-task-fields hidden" id="taskWorkspaceFields">
+    <div class="form-grid">
+      <div class="form-field"><label class="field-label" for="taskBoardStatus">Project workflow status</label><select class="select" id="taskBoardStatus"><option value="backlog">Backlog</option><option value="todo">To do</option><option value="in-progress">In progress</option><option value="review">Review</option><option value="done">Done</option></select></div>
+      <div class="form-field"><label class="field-label" for="taskDependsOn">Blocked by (optional)</label><select class="select" id="taskDependsOn" multiple size="3" aria-describedby="taskDependencyHelp"></select><div class="form-help" id="taskDependencyHelp">Choose one or more tasks in this project. Use Ctrl/Cmd to select multiple.</div></div>
+    </div>
+    <div class="form-field"><label class="field-label" for="taskChecklist">Task checklist</label><textarea class="textarea" id="taskChecklist" rows="4" maxlength="5000" placeholder="One checklist item per line"></textarea><div class="form-help">Each line becomes a checkable item on the project board (up to 40 items).</div></div>
+  </div>
   <div class="modal-actions">
     <button type="button" class="btn" data-close="taskModal">Cancel</button>
     <button class="btn primary" type="submit">Save task</button>
@@ -278,5 +285,6 @@
 <script src="js/install-gate.js"></script>
 <script src="js/app.js"></script>
 <script src="js/app-experience.js"></script>
+<script src="js/project-workspace-v12-loader.js"></script>
 </body>
 </html>
