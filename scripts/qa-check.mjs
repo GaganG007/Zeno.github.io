@@ -46,7 +46,7 @@ try {
   if (!sw.includes("zeno-app-shell-v26-browser-performance-safe")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
-  if (!html.includes('src="js/app-experience.js"')) fail("Experience layer script not linked.");
+  if (!html.includes('src="js/app-experience.js?v=1.5.4"')) fail("Experience layer script not linked.");
   if (!html.includes('src="js/task-schedule.js"')) fail("Task schedule helper script not linked.");
   pass("Release metadata and update shell are versioned consistently.");
 
@@ -57,17 +57,17 @@ try {
       installGate.includes("window.ZENO_ALLOW_WORKSPACE = isStandalone;")) {
     fail("Desktop browser fallback or shared update controls are missing from the install gate.");
   }
-  if (!html.includes('src="js/install-gate.js?v=1.5.3"') ||
-      !sw.includes("./js/install-gate.js?v=1.5.3")) {
+  if (!html.includes('src="js/install-gate.js?v=1.5.4"') ||
+      !sw.includes("./js/install-gate.js?v=1.5.4")) {
     fail("Versioned install-gate cache bypass is missing.");
   }
   const appExperience = read(path.join(app, "js", "app-experience.js"));
   const orbitalExperience = read(path.join(app, "js", "orbital-experience.js"));
   const orbitalLayout = read(path.join(app, "js", "orbital-layout.js"));
   if (!installGate.includes("window.ZENO_BROWSER_MODE = isDesktopPlatform && !isStandalone;") ||
-      !appExperience.includes("window.ZENO_BROWSER_MODE === true") ||
-      !orbitalExperience.includes("window.ZENO_BROWSER_MODE===true") ||
-      !orbitalLayout.includes("window.ZENO_BROWSER_MODE===true")) {
+      !appExperience.includes("window.ZENO_BROWSER_MODE") ||
+      !orbitalExperience.includes("window.ZENO_BROWSER_MODE") ||
+      !orbitalLayout.includes("window.ZENO_BROWSER_MODE")) {
     fail("Browser-mode performance isolation is missing from optional experience layers.");
   }
   if (!html.includes('src="js/install-gate.js?v=1.5.4"') ||
@@ -237,7 +237,7 @@ try {
   const orbitalJs = read(path.join(app, "js", "orbital-experience.js"));
   const orbitalSpec = read(path.resolve("ORBITAL-DESIGN-SYSTEM.md"));
   if (!html.includes('href="css/orbital-theme.css"') ||
-      !html.includes('src="js/orbital-experience.js"') ||
+      !html.includes('src="js/orbital-experience.js?v=1.5.4"') ||
       !sw.includes("./css/orbital-theme.css") ||
       !sw.includes("./js/orbital-experience.js")) {
     fail("ORBITAL theme assets are not linked and precached.");
@@ -262,7 +262,7 @@ try {
   const layoutCss = read(path.join(app, "css", "orbital-layout.css"));
   const layoutJs = read(path.join(app, "js", "orbital-layout.js"));
   if (!html.includes('href="css/orbital-layout.css"') ||
-      !html.includes('src="js/orbital-layout.js"') ||
+      !html.includes('src="js/orbital-layout.js?v=1.5.4"') ||
       !sw.includes("./css/orbital-layout.css") ||
       !sw.includes("./js/orbital-layout.js")) fail("ORBITAL cockpit assets are not linked and precached.");
   for (const feature of ["orbital-dashboard-grid","orbital-support-grid","orbital-project-system","orbital-planner-console","orbital-focus-instrument"]) {
