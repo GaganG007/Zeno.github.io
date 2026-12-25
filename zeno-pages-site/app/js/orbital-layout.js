@@ -1,7 +1,7 @@
 /* ZENO ORBITAL 1.5.1 — structural screen composition. Existing data/render functions remain canonical. */
 (function(){
 'use strict';
-if(window.ZENO_ALLOW_WORKSPACE!==true||window.ZENO_BROWSER_MODE===true)return;
+if(window.ZENO_ALLOW_WORKSPACE!==true)return;
 var doc=document;
 function node(tag,cls,text){var el=doc.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el;}
 function move(parent,child){if(parent&&child)parent.appendChild(child);}
@@ -50,5 +50,7 @@ var details=layout.querySelector('.stack');if(details)details.classList.add('orb
 }
 function enhanceHeaders(){doc.querySelectorAll('.view .page-head').forEach(function(h){if(h.dataset.orbitalHead==='ready')return;h.dataset.orbitalHead='ready';h.classList.add('orbital-page-heading');var e=h.querySelector('.eyebrow');if(e)e.setAttribute('data-orbital-heading','true');});}
 function run(){buildHome();buildProjects();buildPlanner();buildFocus();enhanceHeaders();}
-run();new MutationObserver(run).observe(doc.querySelector('.main')||doc.body,{childList:true,subtree:true});
+// Compose the screen structure once. The existing app renders into the same IDs,
+// so a page-wide observer is unnecessary and can create avoidable main-thread work.
+run();
 })();

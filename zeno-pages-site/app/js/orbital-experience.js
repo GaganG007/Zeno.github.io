@@ -1,7 +1,7 @@
 /* ZENO ORBITAL — lightweight space experience layer. No data or storage schema changes. */
 (function () {
   'use strict';
-  if (window.ZENO_ALLOW_WORKSPACE !== true || window.ZENO_BROWSER_MODE === true) return;
+  if (window.ZENO_ALLOW_WORKSPACE !== true) return;
   var body = document.body;
   body.classList.add('zeno-orbital');
   document.documentElement.classList.add('zeno-orbital');
@@ -91,6 +91,9 @@
     new MutationObserver(moveOrbitalStylesLast).observe(document.head, { childList: true });
   }
 
+  // Keep the visual identity and hero scene in browser mode, but skip continuous
+  // canvas animation and pointer-driven effects on lower-powered desktop hardware.
+  if (!window.ZENO_BROWSER_MODE) {
   var canvas = document.createElement('canvas');
   canvas.id = 'orbital-starfield';
   canvas.setAttribute('aria-hidden', 'true');
@@ -161,4 +164,5 @@
     action.classList.remove('orbital-pulse'); void action.offsetWidth; action.classList.add('orbital-pulse');
     window.setTimeout(function () { action.classList.remove('orbital-pulse'); }, 520);
   });
+  }
 })();

@@ -2,7 +2,7 @@
    The existing app remains the source of truth for task data and rendering. */
 (function () {
   'use strict';
-  if (window.ZENO_ALLOW_WORKSPACE !== true || window.ZENO_BROWSER_MODE === true) return;
+  if (window.ZENO_ALLOW_WORKSPACE !== true) return;
   document.body.classList.add('zeno-ember');
 
   function safeStorageGet(key, fallback) {
