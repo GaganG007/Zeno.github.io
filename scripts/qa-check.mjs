@@ -242,9 +242,9 @@ try {
   const orbitalJs = read(path.join(app, "js", "orbital-experience.js"));
   const orbitalSpec = read(path.resolve("ORBITAL-DESIGN-SYSTEM.md"));
   if (!html.includes('href="css/orbital-theme.css"') ||
-      !html.includes('src="js/orbital-experience.js?v=1.5.4"') ||
+      !html.includes('src="js/orbital-experience.js?v=1.5.5"') ||
       !sw.includes("./css/orbital-theme.css") ||
-      !sw.includes("./js/orbital-experience.js")) {
+      !sw.includes("./js/orbital-experience.js?v=1.5.5")) {
     fail("ORBITAL theme assets are not linked and precached.");
   }
   if (!orbitalCss.includes("--o-accent:#86d9ff") ||
@@ -267,9 +267,9 @@ try {
   const layoutCss = read(path.join(app, "css", "orbital-layout.css"));
   const layoutJs = read(path.join(app, "js", "orbital-layout.js"));
   if (!html.includes('href="css/orbital-layout.css"') ||
-      !html.includes('src="js/orbital-layout.js?v=1.5.4"') ||
+      !html.includes('src="js/orbital-layout.js?v=1.5.5"') ||
       !sw.includes("./css/orbital-layout.css") ||
-      !sw.includes("./js/orbital-layout.js")) fail("ORBITAL cockpit assets are not linked and precached.");
+      !sw.includes("./js/orbital-layout.js?v=1.5.5")) fail("ORBITAL cockpit assets are not linked and precached.");
   for (const feature of ["orbital-dashboard-grid","orbital-support-grid","orbital-project-system","orbital-planner-console","orbital-focus-instrument"]) {
     if (!layoutJs.includes(feature) && !layoutCss.includes(feature)) fail("Missing structural screen design: " + feature);
   }
