@@ -1,5 +1,5 @@
 /* ZENO PWA service worker — bump CACHE_NAME for every published app release. */
-const CACHE_NAME = 'zeno-app-shell-v23-orbital-cockpit';
+const CACHE_NAME = 'zeno-app-shell-v24-desktop-browser-fallback';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './css/app.css', './css/zeno-v2.css', './css/prototype.css', './css/ember-theme.css', './css/polish-1.4.1.css',

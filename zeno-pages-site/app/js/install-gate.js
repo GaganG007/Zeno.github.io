@@ -21,20 +21,21 @@
     standaloneQuery?.matches || window.navigator.standalone === true
   );
 
-  // Only an installed standalone desktop window may initialise the workspace.
-  window.ZENO_ALLOW_WORKSPACE = isStandalone;
-  if (isStandalone) {
+  // A desktop browser tab and an installed PWA are two launch modes for the
+  // same origin and the same local workspace. Do not block a desktop browser
+  // when Chrome suppresses beforeinstallprompt because the app is already installed.
+  const workspaceAllowed = isDesktopPlatform || isStandalone;
+  window.ZENO_ALLOW_WORKSPACE = workspaceAllowed;
+  if (workspaceAllowed) {
     if (app) app.hidden = false;
     if (gate) gate.hidden = true;
-    document.body.classList.add('zeno-installed');
+    document.body.classList.add(isStandalone ? 'zeno-installed' : 'zeno-browser-mode');
   } else {
     if (app) app.hidden = true;
     if (gate) gate.hidden = false;
     document.body.classList.add('install-required');
-    if (!isDesktopPlatform) {
-      if (installButton) installButton.hidden = true;
-      if (status) status.textContent = 'Zeno is currently a desktop prototype. Open this page on your PC to install and use the workspace.';
-    }
+    if (installButton) installButton.hidden = true;
+    if (status) status.textContent = 'Zeno’s desktop workspace is available on a PC. Open this page in Chrome or Edge on your computer.';
   }
 
   let deferredInstallPrompt = null;
@@ -81,7 +82,7 @@
   });
 
   function setupInAppUpdates(registration) {
-    if (!isStandalone || !updateNotice || !updateButton) return;
+    if (!workspaceAllowed || !updateNotice || !updateButton) return;
 
     let applyingUpdate = false;
     let reloadRequested = false;
@@ -154,8 +155,8 @@
     window.setInterval(checkForUpdate, 30 * 60 * 1000);
   }
 
-  // Register on both the install page and installed app so the PWA remains
-  // installable. Only the installed app displays the in-app update control.
+  // Register on desktop browser and installed-app launches so both modes stay
+  // installable and can apply the same service-worker updates.
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

@@ -41,14 +41,23 @@ try {
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("orbital-cockpit-layout")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.version || "").includes("desktop-browser-fallback")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v23-orbital-cockpit")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v24-desktop-browser-fallback")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js"')) fail("Experience layer script not linked.");
   if (!html.includes('src="js/task-schedule.js"')) fail("Task schedule helper script not linked.");
   pass("Release metadata and update shell are versioned consistently.");
+
+  const installGate = read(path.join(app, "js", "install-gate.js"));
+  if (!installGate.includes("const workspaceAllowed = isDesktopPlatform || isStandalone;") ||
+      !installGate.includes("window.ZENO_ALLOW_WORKSPACE = workspaceAllowed;") ||
+      !installGate.includes("if (!workspaceAllowed || !updateNotice || !updateButton) return;") ||
+      installGate.includes("window.ZENO_ALLOW_WORKSPACE = isStandalone;")) {
+    fail("Desktop browser fallback or shared update controls are missing from the install gate.");
+  }
+  pass("Desktop Chrome/Edge tabs and installed PWA windows can both open the workspace.");
 
   const taskSchedule = read(path.join(app, "js", "task-schedule.js"));
   const appJs = read(path.join(app, "js", "app.js"));
