@@ -23,7 +23,7 @@ try {
   pass("Required app and release-control elements exist.");
 
   const cssLinks = [...html.matchAll(/<link[^>]+href="([^"]+\.css)"/g)].map((m) => m[1]);
-  const scripts = [...html.matchAll(/<script[^>]+src="([^"]+\.js)"/g)].map((m) => m[1]);
+  const scripts = [...html.matchAll(/<script[^>]+src="([^"]+\.js)(?:\?[^"]*)?"/g)].map((m) => m[1]);
   for (const asset of [...cssLinks, ...scripts]) {
     if (!fs.existsSync(path.join(app, asset))) fail("Referenced app asset missing: " + asset);
   }
@@ -35,15 +35,15 @@ try {
     const assets = [...shellBlock[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
     if (new Set(assets).size !== assets.length) fail("Service-worker precache list contains duplicate URLs.");
     for (const asset of assets) {
-      const clean = asset.replace(/^\.\//, "");
+      const clean = asset.replace(/^\.\//, "").split("?")[0];
       if (!fs.existsSync(path.join(app, clean))) fail("Precache asset missing: " + asset);
     }
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("desktop-browser-fallback")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.version || "").includes("install-gate-cache-bust")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v24-desktop-browser-fallback")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v25-install-gate-cache-bust")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js"')) fail("Experience layer script not linked.");
@@ -57,7 +57,11 @@ try {
       installGate.includes("window.ZENO_ALLOW_WORKSPACE = isStandalone;")) {
     fail("Desktop browser fallback or shared update controls are missing from the install gate.");
   }
-  pass("Desktop Chrome/Edge tabs and installed PWA windows can both open the workspace.");
+  if (!html.includes('src="js/install-gate.js?v=1.5.3"') ||
+      !sw.includes("./js/install-gate.js?v=1.5.3")) {
+    fail("Versioned install-gate cache bypass is missing.");
+  }
+  pass("Desktop Chrome/Edge tabs and installed PWA windows can both open the workspace; stale install-gate caches are bypassed.");
 
   const taskSchedule = read(path.join(app, "js", "task-schedule.js"));
   const appJs = read(path.join(app, "js", "app.js"));
@@ -121,7 +125,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.5.2-DESKTOP-BROWSER-FALLBACK"')) fail("App build tag does not match the desktop-browser fallback release.");
+  if (!html.includes('content="ZENO-V1.5.3-INSTALL-GATE-CACHE-BUST"')) fail("App build tag does not match the install-gate cache-bypass release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
