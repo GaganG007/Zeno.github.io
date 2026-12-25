@@ -41,9 +41,9 @@ try {
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("orbital-space-system")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.version || "").includes("orbital-cockpit-layout")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v22-orbital-space")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v23-orbital-cockpit")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js"')) fail("Experience layer script not linked.");
@@ -112,7 +112,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.5.0-ORBITAL"')) fail("App build tag does not match the goal repeat UI release.");
+  if (!html.includes('content="ZENO-V1.5.1-ORBITAL-COCKPIT"')) fail("App build tag does not match the goal repeat UI release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -229,6 +229,21 @@ try {
     fail("ORBITAL design system specification is incomplete.");
   }
   pass("ORBITAL colour system, space identity, 3D motion layer, accessibility and PWA assets are covered.");
+
+  const layoutCss = read(path.join(app, "css", "orbital-layout.css"));
+  const layoutJs = read(path.join(app, "js", "orbital-layout.js"));
+  if (!html.includes('href="css/orbital-layout.css"') ||
+      !html.includes('src="js/orbital-layout.js"') ||
+      !sw.includes("./css/orbital-layout.css") ||
+      !sw.includes("./js/orbital-layout.js")) fail("ORBITAL cockpit assets are not linked and precached.");
+  for (const feature of ["orbital-dashboard-grid","orbital-support-grid","orbital-project-system","orbital-planner-console","orbital-focus-instrument"]) {
+    if (!layoutJs.includes(feature) && !layoutCss.includes(feature)) fail("Missing structural screen design: " + feature);
+  }
+  if (!layoutCss.includes("grid-template-columns:minmax(0,1.42fr) minmax(320px,.88fr)") ||
+      !layoutCss.includes(".orbital-project-workspace") ||
+      !layoutCss.includes(".orbital-focus-atmosphere") ||
+      !layoutCss.includes("@media(max-width:720px)")) fail("Desktop composition, project workspace, 3D focus scene or responsive layout is missing.");
+  pass("ORBITAL 1.5.1 structural screen composition and responsive cockpit layouts are covered.");
 
 } catch (error) {
   console.error(error);

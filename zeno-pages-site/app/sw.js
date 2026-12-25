@@ -1,10 +1,10 @@
 /* ZENO PWA service worker — bump CACHE_NAME for every published app release. */
-const CACHE_NAME = 'zeno-app-shell-v22-orbital-space';
+const CACHE_NAME = 'zeno-app-shell-v23-orbital-cockpit';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './css/app.css', './css/zeno-v2.css', './css/prototype.css', './css/ember-theme.css', './css/polish-1.4.1.css',
-  './js/db.js', './js/task-schedule.js', './js/install-gate.js', './js/app.js', './js/app-experience.js', './js/project-workspace-v12-loader.js', './js/project-workspace-v12.js.gz', './js/orbital-experience.js',
-  './css/project-workspace-v12.css.gz', './css/orbital-theme.css',
+  './js/db.js', './js/task-schedule.js', './js/install-gate.js', './js/app.js', './js/app-experience.js', './js/project-workspace-v12-loader.js', './js/project-workspace-v12.js.gz', './js/orbital-experience.js', './js/orbital-layout.js',
+  './css/project-workspace-v12.css.gz', './css/orbital-theme.css', './css/orbital-layout.css',
   './assets/icons/zeno-desktop-180-v1-1-3.png',
   './assets/icons/zeno-desktop-192-v1-1-3.png',
   './assets/icons/zeno-desktop-512-v1-1-3.png',

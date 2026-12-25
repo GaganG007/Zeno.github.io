@@ -1,0 +1,160 @@
+/* ORBITAL 1.5.1 — structural information architecture */
+body.zeno-orbital .app{grid-template-columns:232px minmax(0,1fr)}body.zeno-orbital .app.collapsed{grid-template-columns:76px minmax(0,1fr)}
+body.zeno-orbital .main{min-width:0;max-width:1760px;width:100%;margin:0 auto;padding:0 clamp(24px,3vw,54px) 64px}
+body.zeno-orbital .sidebar{padding:24px 16px 18px}body.zeno-orbital .brand{min-height:82px;padding:5px 7px 22px}
+body.zeno-orbital .nav{gap:5px}body.zeno-orbital .nav-btn{min-height:43px;padding:10px 11px;border-radius:11px;font-size:12px;font-weight:550}
+body.zeno-orbital .nav-label{padding:14px 10px 8px;font-size:9px}body.zeno-orbital .nav-label-secondary{padding-top:17px}
+body.zeno-orbital .topbar{position:sticky;top:0;z-index:16;height:66px;margin-bottom:24px;background:linear-gradient(180deg,var(--o-bg) 75%,transparent);backdrop-filter:blur(14px)}
+body.zeno-orbital .top-actions{gap:8px}body.zeno-orbital .top-actions .ghost-btn,body.zeno-orbital .top-actions .btn{font-size:11px}
+body.zeno-orbital .orbital-status{margin-left:auto;margin-right:12px;padding:8px 11px;border:1px solid var(--o-border);border-radius:999px;background:var(--o-panel)}
+body.zeno-orbital .view{max-width:1500px;margin:0 auto}body.zeno-orbital .view.active{animation:orbital-view-enter .34s cubic-bezier(.2,.76,.2,1) both}
+body.zeno-orbital .page-head{align-items:flex-end;margin:0 0 26px;padding:0 0 20px;border-bottom:1px solid var(--o-border)}
+body.zeno-orbital .page-title{font-size:clamp(34px,4vw,48px);line-height:1;letter-spacing:-.075em}
+body.zeno-orbital .page-sub{max-width:680px;margin-top:10px;font-size:13px;line-height:1.65}
+body.zeno-orbital .page-head .eyebrow{margin-bottom:9px;font-size:9px}body.zeno-orbital .panel-title{font-size:17px;letter-spacing:-.035em}
+body.zeno-orbital .panel-hint{font-size:11px;line-height:1.5;margin-top:5px}body.zeno-orbital .task-name{font-size:13px;line-height:1.45}
+body.zeno-orbital .task-meta{font-size:9px;line-height:1.5}body.zeno-orbital .field,body.zeno-orbital .select,body.zeno-orbital .textarea{font-size:12px}
+body.zeno-orbital .field-label{font-size:10px}body.zeno-orbital .btn{font-size:11px;font-weight:650}body.zeno-orbital .tag{font-size:8px}
+body.zeno-orbital .hero{min-height:355px;margin-bottom:27px;border-radius:24px}body.zeno-orbital .hero-content{max-width:57%;padding:clamp(30px,3.7vw,54px)}
+body.zeno-orbital .hero h1{font-size:clamp(42px,5vw,68px)}body.zeno-orbital .hero p{font-size:14px;max-width:380px;line-height:1.65}
+body.zeno-orbital .hero-stats{gap:22px;padding:12px 16px}body.zeno-orbital .hero-stat strong{font-size:27px}body.zeno-orbital .hero-stat small{font-size:8px;letter-spacing:.15em}
+body.zeno-orbital .orbital-hero-scene{width:min(42%,470px);right:4.5%}
+body.zeno-orbital .orbital-orbit{animation:orbital-track-drift 24s linear infinite}body.zeno-orbital .orbital-orbit.secondary{animation-direction:reverse;animation-duration:36s}
+@keyframes orbital-track-drift{to{filter:hue-rotate(18deg)}}
+body.zeno-orbital .orbital-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(320px,.88fr);gap:20px;align-items:start}
+body.zeno-orbital .orbital-dashboard-primary,body.zeno-orbital .orbital-dashboard-secondary{display:grid;gap:17px;min-width:0;align-content:start}
+body.zeno-orbital .orbital-section-label{display:flex;align-items:flex-end;margin:0 0 -3px;padding:0 2px 10px;border-bottom:1px solid var(--o-border)}
+body.zeno-orbital .orbital-section-copy{display:grid;gap:4px}body.zeno-orbital .orbital-kicker{display:block;color:var(--o-accent);font:8px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+body.zeno-orbital .orbital-section-label h2{margin:2px 0 0;color:var(--o-text);font-size:19px;font-weight:680;letter-spacing:-.045em}
+body.zeno-orbital .orbital-section-label p{margin:0;color:var(--o-muted);font-size:10px;line-height:1.5}
+body.zeno-orbital .orbital-dashboard-primary>.card,body.zeno-orbital .orbital-dashboard-secondary>.card{min-width:0;margin:0}
+body.zeno-orbital .orbital-dashboard-primary>.command-panel{border-color:var(--o-border-strong)!important;background:linear-gradient(145deg,rgba(23,53,78,.88),rgba(11,28,46,.9))!important}
+body.zeno-orbital .orbital-dashboard-primary>.command-panel .panel-head{margin-bottom:18px}
+body.zeno-orbital .orbital-dashboard-primary .quick-capture{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:8px;margin-top:17px;padding-top:15px;border-top:1px solid var(--o-border)}
+body.zeno-orbital .orbital-dashboard-primary .quick-capture .field,body.zeno-orbital .orbital-dashboard-primary .quick-capture .select,body.zeno-orbital .orbital-dashboard-primary .quick-capture .btn{min-height:43px}
+body.zeno-orbital .orbital-dashboard-secondary>.home-focus-panel{overflow:hidden;background:radial-gradient(ellipse at 50% 40%,rgba(75,161,208,.16),transparent 60%),linear-gradient(145deg,var(--o-panel-raised),var(--o-panel))!important}
+body.zeno-orbital .orbital-dashboard-secondary .home-focus-layout{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;align-items:center}
+body.zeno-orbital .orbital-dashboard-secondary .home-focus-ring{width:112px;height:112px}body.zeno-orbital .orbital-dashboard-secondary .home-focus-copy h3{font-size:16px;letter-spacing:-.04em}
+body.zeno-orbital .orbital-dashboard-secondary .home-focus-copy p{font-size:10px}
+body.zeno-orbital .orbital-support-deck{margin-top:26px}body.zeno-orbital .orbital-support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;align-items:stretch}
+body.zeno-orbital .orbital-support-grid>.card{min-width:0;margin:0}body.zeno-orbital .orbital-support-grid>.home-quick-panel{grid-column:1/-1}
+body.zeno-orbital .orbital-support-grid .home-insights-panel,body.zeno-orbital .orbital-support-grid .home-notes-panel,body.zeno-orbital .orbital-support-grid .home-activity-panel{min-height:205px}
+body.zeno-orbital .orbital-support-grid .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.zeno-orbital .orbital-support-grid .quick-action{min-height:83px;padding:16px}body.zeno-orbital .orbital-support-grid .quick-action b{font-family:var(--sans);font-size:13px}
+body.zeno-orbital #dailyPriorityList,body.zeno-orbital #homeUpcomingList{display:grid;gap:8px}body.zeno-orbital #dailyPriorityList .priority-item{min-height:52px;padding:11px 13px!important;border-radius:12px!important}
+body.zeno-orbital .command-focus-target{margin-top:16px;padding-top:15px;border-top:1px solid var(--o-border)}body.zeno-orbital .command-review-row{margin-top:13px}
+body.zeno-orbital .home-focus-ring{box-shadow:0 0 30px rgba(71,173,225,.13)!important}
+body.zeno-orbital .home-focus-ring:after{content:"";position:absolute;inset:-8px;border:1px solid rgba(141,211,244,.22);border-radius:50%;transform:rotateX(68deg) rotateZ(-16deg);pointer-events:none}
+body.zeno-orbital .orbital-project-system{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(380px,.96fr);gap:20px;align-items:start}
+body.zeno-orbital .orbital-project-catalog,body.zeno-orbital .orbital-project-workspace{min-width:0}
+body.zeno-orbital .orbital-catalogue-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;padding:0 2px 13px;border-bottom:1px solid var(--o-border)}
+body.zeno-orbital .orbital-catalogue-title{display:grid;gap:4px}body.zeno-orbital .orbital-catalogue-title h2{margin:0;font-size:18px}
+body.zeno-orbital .orbital-project-count{display:flex;align-items:baseline;gap:8px;color:var(--o-muted);font:8px var(--mono);letter-spacing:.13em}
+body.zeno-orbital .orbital-project-count strong{color:var(--o-accent);font:500 24px var(--sans)}
+body.zeno-orbital .orbital-project-catalog .project-grid{grid-template-columns:1fr;gap:12px}
+body.zeno-orbital .orbital-project-catalog .project-card{min-height:175px;padding:20px 20px 18px 24px;border-radius:16px;background:linear-gradient(110deg,var(--o-panel-raised),var(--o-panel))!important}
+body.zeno-orbital .orbital-project-catalog .project-card:before{content:"";position:absolute;right:20px;top:20px;width:92px;height:92px;border:1px solid rgba(133,208,244,.2);border-radius:50%;transform:rotateX(66deg) rotateZ(-25deg);box-shadow:0 0 18px rgba(93,181,224,.06);pointer-events:none}
+body.zeno-orbital .orbital-project-catalog .project-card:after{content:"";position:absolute;right:20px;top:20px;width:92px;height:92px;border:1px dashed rgba(159,176,255,.16);border-radius:50%;transform:rotateX(72deg) rotateZ(35deg);pointer-events:none}
+body.zeno-orbital .orbital-project-catalog .project-card .project-top{position:relative;z-index:1;max-width:78%}
+body.zeno-orbital .orbital-project-catalog .project-card .project-name{font-size:20px}
+body.zeno-orbital .orbital-project-catalog .project-card .project-desc{font-size:11px;line-height:1.5}
+body.zeno-orbital .orbital-project-catalog .project-card .progress-row,body.zeno-orbital .orbital-project-catalog .project-card .project-meta{position:relative;z-index:1;max-width:90%}
+body.zeno-orbital .orbital-project-catalog .project-card .progress-track{max-width:90%}
+body.zeno-orbital .orbital-project-catalog .project-card.selected{border-color:var(--o-accent)!important;box-shadow:inset 3px 0 var(--o-accent),0 16px 34px rgba(0,8,20,.22)}
+body.zeno-orbital .orbital-project-workspace{position:sticky;top:88px;min-height:390px;padding:19px;border:1px solid var(--o-border);border-radius:18px;background:linear-gradient(145deg,var(--o-panel-raised),var(--o-panel));box-shadow:var(--o-shadow)}
+body.zeno-orbital .orbital-workspace-top{display:grid;gap:5px;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid var(--o-border)}
+body.zeno-orbital .orbital-workspace-top h2{margin:0;font-size:19px}
+body.zeno-orbital .orbital-project-placeholder{min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}
+body.zeno-orbital .orbital-project-placeholder[hidden]{display:none}body.zeno-orbital .orbital-project-placeholder h3{margin:17px 0 7px;font-size:22px}
+body.zeno-orbital .orbital-project-placeholder p{max-width:280px;margin:0;color:var(--o-muted);font-size:11px;line-height:1.65}
+body.zeno-orbital .orbital-target-mark{position:relative;width:128px;height:128px;margin-bottom:8px;border:1px solid rgba(133,208,244,.34);border-radius:50%;transform:rotateX(65deg)}
+body.zeno-orbital .orbital-target-mark:before,body.zeno-orbital .orbital-target-mark:after{content:"";position:absolute;inset:14px;border:1px solid rgba(133,208,244,.25);border-radius:50%}
+body.zeno-orbital .orbital-target-mark:after{inset:33px}body.zeno-orbital .orbital-target-mark i{position:absolute;left:50%;top:-4px;width:1px;height:136px;background:linear-gradient(transparent,var(--o-accent),transparent);transform:rotate(57deg)}
+body.zeno-orbital .orbital-target-mark i:nth-child(2){transform:rotate(-57deg)}body.zeno-orbital .orbital-target-mark b{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--o-accent);box-shadow:0 0 18px var(--o-accent);transform:translate(-50%,-50%)}
+body.zeno-orbital .orbital-project-detail-wrap .project-detail{margin:0;padding:0;border:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none}
+body.zeno-orbital .orbital-project-detail-wrap .detail-header{display:grid;gap:13px}
+body.zeno-orbital .orbital-project-detail-wrap .detail-header .page-title{font-size:27px!important}
+body.zeno-orbital .orbital-project-detail-wrap .detail-header .page-sub{font-size:11px}
+body.zeno-orbital .orbital-project-detail-wrap .detail-header .page-actions{display:flex;flex-wrap:wrap}
+body.zeno-orbital .orbital-project-detail-wrap .goal-list{grid-template-columns:1fr}
+body.zeno-orbital .orbital-project-detail-wrap .v12-kanban-board{grid-template-columns:1fr}
+body.zeno-orbital .orbital-project-detail-wrap .v12-project-workspace{padding:0!important}
+body.zeno-orbital .orbital-project-catalog.has-selection .project-card:not(.selected){opacity:.42;transform:scale(.985)}
+body.zeno-orbital .orbital-planner-console{display:grid;gap:15px}
+body.zeno-orbital .orbital-planner-filter-head{display:flex;justify-content:space-between;align-items:center;gap:12px;grid-column:1/-1;margin:0 0 2px}
+body.zeno-orbital .planner-filters{display:grid;grid-template-columns:minmax(180px,1.5fr) repeat(2,minmax(145px,1fr)) auto;gap:9px;align-items:end}
+body.zeno-orbital .planner-filters .orbital-planner-filter-head{grid-column:1/-1}
+body.zeno-orbital .planner-filters .field,body.zeno-orbital .planner-filters .select{min-height:43px}
+body.zeno-orbital .calendar-layout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(300px,.82fr);gap:17px}
+body.zeno-orbital .calendar-panel{min-height:620px;padding:22px}body.zeno-orbital .calendar-panel .panel-head{align-items:center;margin-bottom:20px}
+body.zeno-orbital .calendar-grid{gap:7px}body.zeno-orbital .cal-day{min-height:76px;padding:12px;border-radius:12px;font-size:12px}
+body.zeno-orbital .cal-day .dots{left:12px;bottom:11px;gap:4px}body.zeno-orbital .cal-day .dots i{width:5px;height:5px}
+body.zeno-orbital .orbital-selected-day{position:sticky;top:88px;align-self:start;min-height:340px}
+body.zeno-orbital .orbital-selected-day .date-title{font-size:22px}body.zeno-orbital .orbital-selected-day .task-row{padding:13px}
+body.zeno-orbital .orbital-focus-instrument{min-height:650px;overflow:hidden;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 48%,rgba(39,119,164,.18),transparent 50%),linear-gradient(145deg,#102942,#071321)!important}
+body.zeno-orbital .orbital-focus-label{position:absolute;z-index:5;top:24px;left:26px;right:26px;display:flex;justify-content:space-between;gap:12px}
+body.zeno-orbital .orbital-focus-instrument .timer-content{position:relative;z-index:2}
+body.zeno-orbital .orbital-focus-instrument .timer-ring{width:min(360px,65vw);padding:13px;box-shadow:0 0 90px rgba(65,173,225,.16),inset 0 0 35px rgba(149,218,246,.09)!important}
+body.zeno-orbital .orbital-focus-instrument .timer-inner{background:radial-gradient(circle at 36% 28%,#1d4562,#081624 70%)!important;border:1px solid rgba(160,220,246,.3)!important}
+body.zeno-orbital .orbital-focus-instrument .timer-time{font-size:clamp(56px,7vw,88px)}
+body.zeno-orbital .orbital-focus-instrument .timer-mode{font-size:10px;letter-spacing:.2em}body.zeno-orbital .orbital-focus-instrument .timer-elapsed{font-size:10px}
+body.zeno-orbital .orbital-focus-atmosphere{position:absolute;z-index:1;left:50%;top:48%;width:min(540px,90%);aspect-ratio:1;border:1px solid rgba(123,207,244,.16);border-radius:50%;transform:translate(-50%,-50%) rotateX(67deg);box-shadow:0 0 60px rgba(50,144,194,.08),inset 0 0 48px rgba(84,169,208,.05);pointer-events:none}
+body.zeno-orbital .orbital-focus-atmosphere:before,body.zeno-orbital .orbital-focus-atmosphere:after{content:"";position:absolute;inset:8%;border:1px solid rgba(123,207,244,.13);border-radius:50%}
+body.zeno-orbital .orbital-focus-atmosphere:after{inset:18%;border-style:dashed;border-color:rgba(165,185,255,.18)}
+body.zeno-orbital .orbital-focus-telemetry{align-content:start;gap:15px}
+body.zeno-orbital .orbital-focus-telemetry>.card{padding:20px}
+body.zeno-orbital .orbital-focus-telemetry .metric-box strong{font-size:26px}
+body.zeno-orbital .orbital-focus-telemetry .metric-box span{font-size:8px}
+body.zeno-orbital .orbital-focus-telemetry .focus-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.zeno-orbital .orbital-focus-instrument .timer-controls{margin-top:28px}body.zeno-orbital .orbital-focus-instrument .timer-presets{margin-top:22px}
+body.zeno-orbital .orbital-focus-instrument .custom-focus{background:rgba(4,15,27,.52);border-color:rgba(149,209,239,.2)}
+body.zeno-orbital .insight-metrics .metric-box,body.zeno-orbital #insightChart{min-height:170px}
+body.zeno-orbital .modal-card{max-width:620px}
+@media(max-width:1180px){
+body.zeno-orbital .orbital-dashboard-grid{grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr)}
+body.zeno-orbital .orbital-project-system{grid-template-columns:minmax(0,1fr) minmax(340px,.9fr)}
+body.zeno-orbital .orbital-project-workspace{position:static}
+body.zeno-orbital .calendar-layout{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr)}
+}
+@media(max-width:920px){
+body.zeno-orbital .app,body.zeno-orbital .app.collapsed{grid-template-columns:78px minmax(0,1fr)}
+body.zeno-orbital .brand-copy,body.zeno-orbital .nav-text,body.zeno-orbital .nav-label-secondary{display:none}
+body.zeno-orbital .brand{justify-content:center;padding:5px 0 18px}
+body.zeno-orbital .nav-label{font-size:0;padding:10px 0}body.zeno-orbital .nav-btn{justify-content:center;padding:10px 5px}
+body.zeno-orbital .nav-count{display:none}
+body.zeno-orbital .orbital-dashboard-grid{grid-template-columns:1fr}
+body.zeno-orbital .orbital-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.zeno-orbital .orbital-project-system{grid-template-columns:1fr}
+body.zeno-orbital .orbital-project-catalog .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.zeno-orbital .orbital-project-workspace{min-height:300px}
+body.zeno-orbital .calendar-layout{grid-template-columns:1fr}body.zeno-orbital .orbital-selected-day{position:static}
+body.zeno-orbital .calendar-panel{min-height:0}
+}
+@media(max-width:720px){
+body.zeno-orbital .app,body.zeno-orbital .app.collapsed{grid-template-columns:1fr}
+body.zeno-orbital .sidebar{position:fixed;left:0;right:0;top:auto;bottom:0;height:auto;width:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--o-border);display:block;background:rgba(5,14,25,.95)}
+body.zeno-orbital .brand,body.zeno-orbital .nav-label,body.zeno-orbital .side-bottom,body.zeno-orbital .collapse-btn{display:none}
+body.zeno-orbital .nav{display:flex;justify-content:space-around;gap:3px}
+body.zeno-orbital .nav-btn{display:grid;justify-items:center;gap:3px;min-height:55px;padding:7px 5px;font-size:8px}
+body.zeno-orbital .nav-btn .nav-ico{font-size:17px}body.zeno-orbital .nav-text{display:block;font-size:8px}
+body.zeno-orbital .main{padding:0 13px 95px}body.zeno-orbital .topbar{height:58px;margin-bottom:17px}
+body.zeno-orbital .top-actions{gap:5px}body.zeno-orbital .top-actions .btn{padding:8px}
+body.zeno-orbital .top-actions .app-site-link,body.zeno-orbital .orbital-status{display:none}
+body.zeno-orbital .hero{min-height:340px;margin-bottom:18px}body.zeno-orbital .hero-content{max-width:90%;padding:22px}
+body.zeno-orbital .orbital-hero-scene{right:-8%;width:57%;opacity:.43}
+body.zeno-orbital .orbital-dashboard-grid{gap:14px}
+body.zeno-orbital .orbital-dashboard-primary,body.zeno-orbital .orbital-dashboard-secondary{gap:13px}
+body.zeno-orbital .orbital-support-grid{grid-template-columns:1fr;gap:13px}
+body.zeno-orbital .orbital-support-grid>.home-quick-panel{grid-column:auto}
+body.zeno-orbital .orbital-dashboard-primary .quick-capture{grid-template-columns:1fr 88px}
+body.zeno-orbital .orbital-dashboard-primary .quick-capture .btn{grid-column:1/-1}
+body.zeno-orbital .orbital-project-catalog .project-grid{grid-template-columns:1fr}
+body.zeno-orbital .orbital-project-workspace{padding:14px;min-height:260px}
+body.zeno-orbital .planner-filters{grid-template-columns:1fr 1fr}
+body.zeno-orbital .planner-filters .orbital-planner-filter-head{grid-column:1/-1}
+body.zeno-orbital .calendar-panel{padding:13px}body.zeno-orbital .cal-day{min-height:51px;padding:6px}
+body.zeno-orbital .orbital-focus-instrument{min-height:560px;padding:52px 12px 25px}
+body.zeno-orbital .orbital-focus-label{left:15px;right:15px;top:15px}
+body.zeno-orbital .orbital-focus-instrument .timer-ring{width:min(290px,72vw)}
+}
+@media(prefers-reduced-motion:reduce){body.zeno-orbital .orbital-orbit,body.zeno-orbital .orbital-focus-atmosphere,body.zeno-orbital .orbital-project-placeholder .orbital-target-mark{animation:none!important;transform:none!important}}
