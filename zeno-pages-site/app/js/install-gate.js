@@ -25,6 +25,7 @@
   // same origin and the same local workspace. Do not block a desktop browser
   // when Chrome suppresses beforeinstallprompt because the app is already installed.
   const workspaceAllowed = isDesktopPlatform || isStandalone;
+  window.ZENO_BROWSER_MODE = isDesktopPlatform && !isStandalone;
   window.ZENO_ALLOW_WORKSPACE = workspaceAllowed;
   if (workspaceAllowed) {
     if (app) app.hidden = false;

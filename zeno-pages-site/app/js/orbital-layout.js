@@ -1,7 +1,7 @@
 /* ZENO ORBITAL 1.5.1 — structural screen composition. Existing data/render functions remain canonical. */
 (function(){
 'use strict';
-if(window.ZENO_ALLOW_WORKSPACE!==true)return;
+if(window.ZENO_ALLOW_WORKSPACE!==true||window.ZENO_BROWSER_MODE===true)return;
 var doc=document;
 function node(tag,cls,text){var el=doc.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el;}
 function move(parent,child){if(parent&&child)parent.appendChild(child);}

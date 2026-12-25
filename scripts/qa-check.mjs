@@ -41,9 +41,9 @@ try {
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("install-gate-cache-bust")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.version || "").includes("browser-performance-safe")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v25-install-gate-cache-bust")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v26-browser-performance-safe")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js"')) fail("Experience layer script not linked.");
@@ -61,7 +61,23 @@ try {
       !sw.includes("./js/install-gate.js?v=1.5.3")) {
     fail("Versioned install-gate cache bypass is missing.");
   }
-  pass("Desktop Chrome/Edge tabs and installed PWA windows can both open the workspace; stale install-gate caches are bypassed.");
+  const appExperience = read(path.join(app, "js", "app-experience.js"));
+  const orbitalExperience = read(path.join(app, "js", "orbital-experience.js"));
+  const orbitalLayout = read(path.join(app, "js", "orbital-layout.js"));
+  if (!installGate.includes("window.ZENO_BROWSER_MODE = isDesktopPlatform && !isStandalone;") ||
+      !appExperience.includes("window.ZENO_BROWSER_MODE === true") ||
+      !orbitalExperience.includes("window.ZENO_BROWSER_MODE===true") ||
+      !orbitalLayout.includes("window.ZENO_BROWSER_MODE===true")) {
+    fail("Browser-mode performance isolation is missing from optional experience layers.");
+  }
+  if (!html.includes('src="js/install-gate.js?v=1.5.4"') ||
+      !html.includes('src="js/app-experience.js?v=1.5.4"') ||
+      !html.includes('src="js/orbital-experience.js?v=1.5.4"') ||
+      !html.includes('src="js/orbital-layout.js?v=1.5.4"')) {
+    fail("Versioned browser fallback scripts are not linked.");
+  }
+  pass("Desktop browser mode skips optional animation and DOM enhancement layers.");
+
 
   const taskSchedule = read(path.join(app, "js", "task-schedule.js"));
   const appJs = read(path.join(app, "js", "app.js"));
@@ -125,7 +141,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.5.3-INSTALL-GATE-CACHE-BUST"')) fail("App build tag does not match the install-gate cache-bypass release.");
+  if (!html.includes('content="ZENO-V1.5.4-BROWSER-PERFORMANCE-SAFE"')) fail("App build tag does not match the browser performance isolation release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||

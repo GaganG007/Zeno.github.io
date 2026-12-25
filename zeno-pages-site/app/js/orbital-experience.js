@@ -1,7 +1,7 @@
 /* ZENO ORBITAL — lightweight space experience layer. No data or storage schema changes. */
 (function () {
   'use strict';
-  if (window.ZENO_ALLOW_WORKSPACE !== true) return;
+  if (window.ZENO_ALLOW_WORKSPACE !== true || window.ZENO_BROWSER_MODE === true) return;
   var body = document.body;
   body.classList.add('zeno-orbital');
   document.documentElement.classList.add('zeno-orbital');
