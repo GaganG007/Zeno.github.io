@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "ZENO — Productivity, sharpened",
+  "name": "ZENO ORBITAL — Personal operating system",
   "short_name": "ZENO",
-  "description": "A focused desktop workspace for projects, goals, daily actions, notes and focus.",
+  "description": "A focused personal operating system with a realistic space exploration design identity.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#EFECE6",
-  "theme_color": "#EFECE6",
+  "background_color": "#07101D",
+  "theme_color": "#07101D",
   "orientation": "any",
   "categories": [
     "productivity",
@@ -33,5 +33,5 @@
       "purpose": "maskable"
     }
   ],
-  "version": "1.4.4-task-contrast-schedule-project-workspace-2"
+  "version": "1.5.0-orbital-space-system"
 }

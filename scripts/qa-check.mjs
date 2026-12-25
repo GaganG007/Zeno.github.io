@@ -41,10 +41,10 @@ try {
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("task-contrast-schedule")) fail("Manifest release identifier was not updated.");
-  if (!String(manifest.theme_color || "").toLowerCase().includes("efece6")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v21-project-workspace-2")) fail("Service-worker cache key was not bumped.");
-  if (!html.includes('class="zeno-ember"')) fail("Light theme body class missing.");
+  if (!String(manifest.version || "").includes("orbital-space-system")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
+  if (!sw.includes("zeno-app-shell-v22-orbital-space")) fail("Service-worker cache key was not bumped.");
+  if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js"')) fail("Experience layer script not linked.");
   if (!html.includes('src="js/task-schedule.js"')) fail("Task schedule helper script not linked.");
@@ -112,7 +112,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.4.4-PROJECT-WORKSPACE-2.0"')) fail("App build tag does not match the goal repeat UI release.");
+  if (!html.includes('content="ZENO-V1.5.0-ORBITAL"')) fail("App build tag does not match the goal repeat UI release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -202,6 +202,33 @@ try {
   pass("ZENO V1.2 Project Workspace, task workflow, milestones and backup compatibility are covered.");
 
 
+
+
+  const orbitalCss = read(path.join(app, "css", "orbital-theme.css"));
+  const orbitalJs = read(path.join(app, "js", "orbital-experience.js"));
+  const orbitalSpec = read(path.resolve("ORBITAL-DESIGN-SYSTEM.md"));
+  if (!html.includes('href="css/orbital-theme.css"') ||
+      !html.includes('src="js/orbital-experience.js"') ||
+      !sw.includes("./css/orbital-theme.css") ||
+      !sw.includes("./js/orbital-experience.js")) {
+    fail("ORBITAL theme assets are not linked and precached.");
+  }
+  if (!orbitalCss.includes("--o-accent:#86d9ff") ||
+      !orbitalCss.includes(".orbital-hero-scene") ||
+      !orbitalCss.includes("prefers-reduced-motion")) {
+    fail("ORBITAL visual tokens, 3D hero or reduced-motion rules are missing.");
+  }
+  if (!orbitalJs.includes("orbital-starfield") ||
+      !orbitalJs.includes("ORBITAL / MISSION CONTROL") ||
+      !orbitalJs.includes("project-workspace-v12-theme")) {
+    fail("ORBITAL scene, navigation identity or async workspace cascade integration is missing.");
+  }
+  if (!orbitalSpec.includes("## 1. Brand foundation") ||
+      !orbitalSpec.includes("## 6. Motion language") ||
+      !orbitalSpec.includes("## 9. Accessibility and performance")) {
+    fail("ORBITAL design system specification is incomplete.");
+  }
+  pass("ORBITAL colour system, space identity, 3D motion layer, accessibility and PWA assets are covered.");
 
 } catch (error) {
   console.error(error);
