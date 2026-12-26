@@ -106,3 +106,214 @@ body.zeno-orbital[data-orbital-motion="off"] *,body.zeno-orbital[data-orbital-mo
 @media(max-width:980px){body.zeno-orbital #app{grid-template-columns:92px minmax(0,1fr)}body.zeno-orbital .sidebar{left:14px;width:66px;padding:14px 8px}body.zeno-orbital .brand{padding:8px 0 13px}body.zeno-orbital .brand-mark{width:46px;height:46px}body.zeno-orbital .brand-copy,body.zeno-orbital .orbital-version-pill,body.zeno-orbital .nav-label,body.zeno-orbital .nav-text,body.zeno-orbital .orbital-profile-copy{display:none}body.zeno-orbital .nav-btn{justify-content:center;padding:8px}body.zeno-orbital .orbital-profile-dock{justify-content:center}body.zeno-orbital .main{padding-left:12px;padding-right:20px}body.zeno-orbital .topbar{grid-template-columns:minmax(70px,1fr) minmax(240px,300px) minmax(150px,1fr)}body.zeno-orbital .orbital-system-telemetry{display:grid;grid-template-columns:1fr 1fr 1fr}.orbital-telemetry-grid{grid-template-columns:minmax(0,1fr) minmax(100px,.7fr)}}
 @media(max-width:720px){body.zeno-orbital #app{display:block}body.zeno-orbital .sidebar{left:12px;right:12px;top:auto;bottom:10px;width:auto;height:auto;padding:7px 8px;border-radius:18px}body.zeno-orbital .brand,body.zeno-orbital .nav-label,body.zeno-orbital .nav-divider,body.zeno-orbital .collapse-btn,body.zeno-orbital .orbital-profile-dock{display:none!important}body.zeno-orbital .nav{flex-direction:row;justify-content:space-around;gap:3px;margin:0;overflow:visible}body.zeno-orbital .nav-btn{flex:1;min-height:42px;justify-content:center;padding:5px 2px}body.zeno-orbital .nav-text{display:none}body.zeno-orbital .nav-btn[data-view="journey"],body.zeno-orbital .nav-btn[data-view="activity"],body.zeno-orbital .nav-btn[data-view="review"]{display:none}body.zeno-orbital .main{padding:10px 13px 96px}body.zeno-orbital .topbar{position:relative;top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;height:auto;margin-bottom:15px;gap:8px}body.zeno-orbital .orbital-dynamic-island{order:3;width:100%;height:67px;grid-template-rows:34px 17px}body.zeno-orbital .top-date{display:none}body.zeno-orbital .hero{min-height:390px;margin-bottom:14px}body.zeno-orbital .hero-content{max-width:100%;padding:22px 20px}body.zeno-orbital .hero h1{font-size:39px}body.zeno-orbital .orbital-hero-scene{top:auto;bottom:-5%;right:0;width:78%;opacity:.88;transform:none}body.zeno-orbital .orbital-home-command-grid{grid-template-columns:1fr;gap:12px}body.zeno-orbital .orbital-priority-deck,body.zeno-orbital .orbital-flight-console{min-height:0;padding:13px}body.zeno-orbital .orbital-telemetry-grid{grid-template-columns:minmax(0,1.3fr) minmax(105px,.7fr)}body.zeno-orbital .orbital-system-telemetry{grid-column:1/-1;display:flex}body.zeno-orbital .orbital-home-secondary{grid-template-columns:1fr;gap:12px}body.zeno-orbital .orbital-home-secondary>.home-quick-panel{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){body.zeno-orbital *,body.zeno-orbital *:before,body.zeno-orbital *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+
+/* ORBITAL OS 2.0.1 — shell, focus clearance and glass fixes */
+body.zeno-orbital{
+  background:
+    radial-gradient(ellipse 56% 44% at 77% 83%,rgba(17,105,140,.2),transparent 72%),
+    radial-gradient(ellipse 48% 40% at 14% 67%,rgba(12,93,128,.15),transparent 72%),
+    radial-gradient(ellipse 34% 34% at 68% 10%,rgba(37,72,117,.12),transparent 72%),
+    linear-gradient(145deg,#030914 0%,#071323 52%,#081625 100%) fixed;
+}
+body.zeno-orbital #app{
+  display:flex!important;flex-direction:row;align-items:flex-start;gap:16px;
+  width:100%;min-height:100vh;box-sizing:border-box;padding:12px;overflow:visible;
+}
+body.zeno-orbital #app.collapsed{display:flex!important;grid-template-columns:none}
+body.zeno-orbital .sidebar{
+  position:sticky!important;top:12px;left:auto;right:auto;bottom:auto;z-index:30;
+  width:240px;min-width:240px;max-width:240px;flex:0 0 240px;flex-shrink:0;
+  height:calc(100vh - 24px);min-height:calc(100vh - 24px);max-height:calc(100vh - 24px);
+  margin:0;box-sizing:border-box;
+}
+body.zeno-orbital .main{
+  grid-column:auto;flex:1 1 auto;min-width:0;width:auto;max-width:none;
+  margin:0;padding:10px 12px 48px 0;box-sizing:border-box;
+}
+body.zeno-orbital #app.collapsed .sidebar{
+  width:84px;min-width:84px;max-width:84px;flex:0 0 84px;
+}
+body.zeno-orbital #app.collapsed .orbital-version-pill,
+body.zeno-orbital #app.collapsed .orbital-profile-copy{display:none!important}
+body.zeno-orbital .topbar{min-width:0}
+body.zeno-orbital .top-actions{
+  display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:8px;
+  min-width:0;max-width:100%;flex-shrink:0;white-space:nowrap;
+}
+body.zeno-orbital .top-actions>*,
+body.zeno-orbital .top-actions .top-date,
+body.zeno-orbital .top-actions #themeToggle,
+body.zeno-orbital .top-actions #backupBtn,
+body.zeno-orbital .top-actions #restoreBtn{flex:0 0 auto;flex-shrink:0}
+body.zeno-orbital .z-glass,
+body.zeno-orbital .orbital-glass,
+body.zeno-orbital .card{
+  background:rgba(11,18,28,.55)!important;
+  backdrop-filter:blur(22px) saturate(138%);
+  -webkit-backdrop-filter:blur(22px) saturate(138%);
+}
+body.zeno-orbital .orbital-flight-console{
+  height:auto!important;min-height:248px;overflow:visible!important;
+}
+body.zeno-orbital .orbital-telemetry-grid{
+  min-height:196px;height:auto!important;flex:1 1 auto;align-items:stretch;overflow:visible!important;
+}
+body.zeno-orbital .orbital-week-console,
+body.zeno-orbital .orbital-focus-tile,
+body.zeno-orbital .orbital-system-telemetry{
+  min-height:188px;height:auto!important;overflow:visible!important;box-sizing:border-box;
+}
+body.zeno-orbital .orbital-focus-tile{
+  display:flex;flex-direction:column;justify-content:flex-start;padding:12px 6px 10px!important;
+}
+body.zeno-orbital .orbital-focus-tile .home-focus-layout{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-height:0;overflow:visible;padding:0 0 6px;
+}
+body.zeno-orbital .orbital-focus-tile .home-focus-ring{
+  width:100px!important;height:100px!important;min-width:100px;min-height:100px;
+  flex:0 0 100px;border-width:5px;overflow:visible;
+}
+body.zeno-orbital .orbital-focus-tile .home-focus-ring-core strong{font-size:16px}
+body.zeno-orbital .orbital-focus-tile .home-focus-ring-core span{font-size:7px}
+body.zeno-orbital .orbital-focus-tile .home-focus-actions{
+  display:flex;justify-content:center;margin:0;padding-bottom:2px;
+}
+body.zeno-orbital .orbital-focus-tile #homeTimerAction{min-height:26px;padding:4px 9px;font-size:8px}
+
+/* CSS-rendered Earth: layered ocean, atmosphere, stars and 1px orbital tracks */
+body.zeno-orbital .orbital-hero-scene{
+  position:absolute;z-index:3;right:3.2%;top:50%;width:min(42%,465px);aspect-ratio:1;
+  transform:translateY(-50%) perspective(900px) rotateX(var(--orbital-tilt-y,0deg)) rotateY(var(--orbital-tilt-x,0deg));
+  transform-style:preserve-3d;pointer-events:none;
+  filter:drop-shadow(0 18px 40px rgba(0,7,18,.32));
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
+}
+body.zeno-orbital .orbital-earth-starlight{
+  position:absolute;inset:-2%;border-radius:50%;opacity:.72;
+  background-image:
+    radial-gradient(1.2px 1.2px at 13% 23%,rgba(235,250,255,.95) 98%,transparent),
+    radial-gradient(1px 1px at 76% 16%,rgba(203,238,255,.85) 98%,transparent),
+    radial-gradient(1px 1px at 91% 62%,rgba(235,250,255,.86) 98%,transparent),
+    radial-gradient(1.4px 1.4px at 18% 76%,rgba(188,230,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 83% 88%,rgba(220,244,255,.8) 98%,transparent);
+  background-size:180px 170px,230px 190px,270px 220px,210px 190px,260px 220px;
+}
+body.zeno-orbital .orbital-earth-atmosphere{
+  position:absolute;left:50%;top:50%;width:75%;aspect-ratio:1;
+  border:1px solid rgba(160,226,249,.3);border-radius:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 12px rgba(102,198,238,.34),0 0 34px rgba(66,161,219,.2),inset 0 0 22px rgba(123,205,239,.13);
+}
+body.zeno-orbital .orbital-earth-sphere{
+  position:absolute;left:50%;top:50%;z-index:2;width:66%;aspect-ratio:1;overflow:hidden;
+  border:1px solid rgba(194,232,248,.48);border-radius:50%;
+  transform:translate(-50%,-50%) translateZ(18px);
+  background:
+    radial-gradient(ellipse at 35% 28%,rgba(214,244,249,.3) 0,transparent 13%),
+    radial-gradient(ellipse at 27% 42%,rgba(91,157,151,.66) 0 7%,transparent 13%),
+    radial-gradient(ellipse at 42% 63%,rgba(67,126,137,.54) 0 9%,transparent 15%),
+    radial-gradient(ellipse at 64% 34%,rgba(85,145,146,.46) 0 10%,transparent 17%),
+    radial-gradient(ellipse at 68% 68%,rgba(65,120,134,.5) 0 12%,transparent 19%),
+    radial-gradient(circle at 31% 26%,#7eb5c7 0,#356f91 20%,#1a496c 48%,#092844 76%,#020b1b 100%);
+  box-shadow:inset -28px -20px 42px rgba(0,3,15,.88),inset 10px 7px 26px rgba(210,244,255,.3),
+    0 0 0 1px rgba(172,228,250,.32),0 0 30px rgba(77,178,226,.24),0 0 68px rgba(41,123,183,.16);
+}
+body.zeno-orbital .orbital-earth-sphere:before{
+  content:"";position:absolute;inset:-2%;border-radius:50%;opacity:.72;
+  background:repeating-linear-gradient(166deg,transparent 0 13px,rgba(221,244,255,.045) 14px 15px,transparent 16px 27px),
+    radial-gradient(ellipse at 26% 24%,rgba(244,255,255,.24),transparent 27%),
+    radial-gradient(ellipse at 72% 64%,rgba(69,151,170,.19),transparent 35%);
+  mix-blend-mode:screen;transform:rotate(-13deg);
+}
+body.zeno-orbital .orbital-earth-sphere:after{
+  content:"";position:absolute;inset:-1%;border-radius:50%;
+  background:linear-gradient(110deg,transparent 25%,rgba(3,10,22,.02) 48%,rgba(0,4,16,.76) 100%),
+    radial-gradient(circle at 29% 22%,rgba(255,255,255,.24),transparent 32%);
+}
+body.zeno-orbital .orbital-earth-orbit{
+  position:absolute;left:50%;top:50%;z-index:4;width:116%;height:42%;
+  border:1px solid rgba(135,224,244,.78);border-radius:50%;
+  transform:translate(-50%,-50%) rotateX(70deg) rotateZ(-22deg);
+  box-shadow:0 0 9px rgba(96,212,242,.27),inset 0 0 8px rgba(96,212,242,.08);
+}
+body.zeno-orbital .orbital-earth-orbit--secondary{
+  width:130%;height:55%;border-color:rgba(147,213,239,.46);
+  transform:translate(-50%,-50%) rotateX(73deg) rotateZ(25deg);
+  box-shadow:0 0 8px rgba(96,212,242,.13);
+}
+body.zeno-orbital .orbital-earth-orbit--tertiary{
+  width:106%;height:35%;border-color:rgba(176,231,248,.26);
+  transform:translate(-50%,-50%) rotateX(67deg) rotateZ(4deg);
+}
+body.zeno-orbital .orbital-earth-satellite{
+  position:absolute;top:16%;left:14%;width:9px;height:7px;
+  border:1px solid rgba(227,247,255,.86);border-radius:2px;
+  background:linear-gradient(145deg,#b8cedc,#526e84);box-shadow:0 0 10px rgba(137,224,250,.55);
+}
+body.zeno-orbital .orbital-earth-satellite:before,
+body.zeno-orbital .orbital-earth-satellite:after{
+  content:"";position:absolute;top:1px;width:13px;height:5px;
+  border:1px solid rgba(164,213,240,.68);background:rgba(62,103,141,.82);
+}
+body.zeno-orbital .orbital-earth-satellite:before{right:100%;margin-right:2px}
+body.zeno-orbital .orbital-earth-satellite:after{left:100%;margin-left:2px}
+body.zeno-orbital .orbital-earth-satellite--second{
+  top:auto;left:auto;right:13%;bottom:12%;width:7px;height:7px;
+}
+body.zeno-orbital .orbital-earth-satellite--second:before,
+body.zeno-orbital .orbital-earth-satellite--second:after{width:10px;height:4px}
+body.zeno-orbital .orbital-scene-label{
+  position:absolute;right:8%;bottom:7%;color:rgba(176,214,233,.68);
+  font:7px var(--mono);letter-spacing:.17em;
+}
+body.zeno-orbital[data-theme="light"] .z-glass,
+body.zeno-orbital[data-theme="light"] .orbital-glass,
+body.zeno-orbital[data-theme="light"] .card{
+  background:rgba(249,252,254,.74)!important;
+  backdrop-filter:blur(22px) saturate(138%);-webkit-backdrop-filter:blur(22px) saturate(138%);
+}
+@media(max-width:980px){
+  body.zeno-orbital #app{gap:12px;padding:10px}
+  body.zeno-orbital .sidebar{
+    width:210px;min-width:210px;max-width:210px;flex-basis:210px;padding:14px 10px;
+  }
+  body.zeno-orbital .brand-mark{width:72px;height:72px}
+  body.zeno-orbital .brand-copy,body.zeno-orbital .orbital-profile-copy{display:block!important}
+  body.zeno-orbital .brand-name{font-size:20px}
+  body.zeno-orbital .brand-sub{font-size:6px;white-space:normal;text-align:center}
+  body.zeno-orbital .nav-label,body.zeno-orbital .nav-text{display:block!important}
+  body.zeno-orbital .nav-btn{justify-content:flex-start;gap:8px;padding:7px 8px;font-size:10px}
+  body.zeno-orbital .orbital-home-command-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+  body.zeno-orbital .orbital-flight-console{min-height:0}
+  body.zeno-orbital .orbital-telemetry-grid{grid-template-columns:minmax(0,1fr) 132px}
+  body.zeno-orbital .orbital-system-telemetry{
+    grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;
+  }
+  body.zeno-orbital .topbar{
+    grid-template-columns:minmax(0,1fr) auto;grid-template-rows:34px 72px;
+    height:auto;margin-bottom:18px;gap:7px 10px;
+  }
+  body.zeno-orbital .crumb{grid-column:1;grid-row:1}
+  body.zeno-orbital .top-actions{grid-column:2;grid-row:1;gap:5px}
+  body.zeno-orbital .orbital-dynamic-island{
+    grid-column:1/-1;grid-row:2;justify-self:center;width:min(100%,430px);
+  }
+}
+@media(max-width:720px){
+  body.zeno-orbital #app{display:block!important;padding:0}
+  body.zeno-orbital .sidebar{
+    position:fixed!important;left:12px;right:12px;top:auto;bottom:10px;
+    width:auto;min-width:0;max-width:none;height:auto;min-height:0;max-height:none;
+    flex:0 0 auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+  }
+  body.zeno-orbital .main{display:block;width:auto;min-width:0;padding:10px 13px 96px}
+  body.zeno-orbital .topbar{
+    display:flex;flex-wrap:wrap;justify-content:space-between;height:auto;margin-bottom:15px;gap:8px;
+  }
+  body.zeno-orbital .top-actions{max-width:100%;gap:5px}
+  body.zeno-orbital .orbital-dynamic-island{order:3;width:100%;height:67px;grid-template-rows:34px 17px}
+  body.zeno-orbital .orbital-earth-sphere{width:70%}
+  body.zeno-orbital .orbital-focus-tile{min-height:180px}
+}
+@media(prefers-reduced-motion:reduce){body.zeno-orbital .orbital-hero-scene{transition:none}}
