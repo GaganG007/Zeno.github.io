@@ -12,6 +12,8 @@ try {
   const html = read(path.join(app, "index.html"));
   const sw = read(path.join(app, "sw.js"));
   const manifest = JSON.parse(read(path.join(app, "manifest.webmanifest")));
+  const installGate = read(path.join(app, "js", "install-gate.js"));
+  const appJs = read(path.join(app, "js", "app.js"));
 
   const requiredIds = [
     "app", "view-home", "view-projects", "view-planner", "view-focus",
@@ -63,7 +65,6 @@ try {
   if (!html.includes('src="js/task-schedule.js"')) fail("Task schedule helper script not linked.");
   pass("Release metadata and update shell are versioned consistently.");
 
-  const installGate = read(path.join(app, "js", "install-gate.js"));
   if (!installGate.includes("const workspaceAllowed = isDesktopPlatform || isStandalone;") ||
       !installGate.includes("window.ZENO_ALLOW_WORKSPACE = workspaceAllowed;") ||
       !installGate.includes("if (!workspaceAllowed || !updateNotice || !updateButton) return;") ||
@@ -107,7 +108,6 @@ try {
 
 
   const taskSchedule = read(path.join(app, "js", "task-schedule.js"));
-  const appJs = read(path.join(app, "js", "app.js"));
   if (!taskSchedule.includes("planGoalTaskEdit") || !appJs.includes("ZenoTaskSchedule.planGoalTaskEdit")) fail("Task occurrence edit integrity logic is missing.");
   if (!appJs.includes("ZenoTaskSchedule.dedupeOccurrences(d.occurrences, d.tasks)")) fail("One-time task duplicate cleanup is missing.");
   pass("Task occurrence date-boundary and duplicate-prevention logic exists.");
