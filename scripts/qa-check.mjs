@@ -288,9 +288,9 @@ try {
   const orbitalJs = read(path.join(app, "js", "orbital-experience.js"));
   const orbitalSpec = read(path.resolve("ORBITAL-DESIGN-SYSTEM.md"));
   if (!html.includes('href="css/orbital-theme.css"') ||
-      !html.includes('src="js/orbital-experience.js?v=1.5.5"') ||
+      !html.includes('src="js/orbital-experience.js?v=1.5.9"') ||
       !sw.includes("./css/orbital-theme.css") ||
-      !sw.includes("./js/orbital-experience.js?v=1.5.5")) {
+      !sw.includes("./js/orbital-experience.js?v=1.5.9")) {
     fail("ORBITAL theme assets are not linked and precached.");
   }
   if (!orbitalCss.includes("--o-accent:#86d9ff") ||
