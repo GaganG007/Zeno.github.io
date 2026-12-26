@@ -1,5 +1,6 @@
 (()=>{'use strict';
 if(window.ZENO_ALLOW_WORKSPACE!==true)return;
+window.ZENO_APP_SCRIPT_STARTED=true;
 const DB_NAME='daymark-v5-local',DB_VERSION=1,STORE='state',STATE_ID='main',FALLBACK_KEY='daymark.data.v5',OLD_KEYS=['daymark.data.v4','daymark.data.v3','daymark.data.v2','daymark.data.v1'];
 const dbStore=window.ZenoDB.create({dbName:DB_NAME,version:DB_VERSION,storeName:STORE,stateId:STATE_ID});
 let commitQueue=Promise.resolve();
@@ -981,5 +982,32 @@ Object.defineProperties(window,{
  saveTask:{configurable:true,get:()=>saveTask,set:value=>{saveTask=value;}},
  saveProject:{configurable:true,get:()=>saveProject,set:value=>{saveProject=value;}}
 });
-wire();wireZeno();wireEnhancements();wireZenoUnified();applyWallpaper(currentView);window.__ZENO_READY__=initialise().then(()=>{restoreTimerState();renderCommandCentre();renderFocusTarget();renderHomePreviews();});
+window.ZENO_APP_BOOT_PHASE='wiring';
+try {
+  wire();
+  wireZeno();
+  wireEnhancements();
+  wireZenoUnified();
+  window.ZENO_APP_WIRED=true;
+  window.ZENO_APP_BOOT_PHASE='initialising';
+  applyWallpaper(currentView);
+  window.__ZENO_READY__=initialise().then(()=>{
+    restoreTimerState();
+    renderCommandCentre();
+    renderFocusTarget();
+    renderHomePreviews();
+    window.ZENO_APP_READY=true;
+    window.ZENO_APP_BOOT_PHASE='ready';
+  }).catch(error=>{
+    window.ZENO_APP_BOOT_ERROR=error&&error.message?error.message:String(error);
+    window.ZENO_APP_BOOT_PHASE='initialisation-error';
+    console.error('ZENO workspace initialisation failed:',error);
+    throw error;
+  });
+} catch(error) {
+  window.ZENO_APP_BOOT_ERROR=error&&error.message?error.message:String(error);
+  window.ZENO_APP_BOOT_PHASE='wiring-error';
+  console.error('ZENO control wiring failed:',error);
+  throw error;
+}
 })();
