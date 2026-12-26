@@ -43,9 +43,9 @@ try {
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("startup-performance")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.version || "").includes("mutation-observer-fix")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v30-startup-performance")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v31-mutation-observer-fix")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js?v=1.5.8"')) fail("Experience layer script not linked.");
@@ -100,7 +100,7 @@ try {
   }
   if (!html.includes('src="js/install-gate.js?v=1.5.7"') ||
       !html.includes('src="js/app-experience.js?v=1.5.8"') ||
-      !html.includes('src="js/orbital-experience.js?v=1.5.5"') ||
+      !html.includes('src="js/orbital-experience.js?v=1.5.9"') ||
       !html.includes('src="js/orbital-layout.js?v=1.5.5"')) {
     fail("Versioned cockpit-restoration scripts are not linked.");
   }
@@ -168,7 +168,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.5.8-STARTUP-PERFORMANCE"')) fail("App build tag does not match the cockpit-restored release.");
+  if (!html.includes('content="ZENO-V1.5.9-MUTATION-OBSERVER-FIX"')) fail("App build tag does not match the cockpit-restored release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -276,6 +276,13 @@ try {
 
 
 
+
+  if (orbitalExperience.includes("document.head.appendChild(orbitalLink)") ||
+      !orbitalExperience.includes("document.head.insertBefore(orbitalLink, workspaceTheme.nextElementSibling)") ||
+      !orbitalExperience.includes("orbitalHeadObserver.disconnect()")) {
+    fail("ORBITAL head observer must place its stylesheet adjacent to the workspace theme and disconnect.");
+  }
+  pass("ORBITAL head observer reorders its stylesheet once and cannot retrigger itself indefinitely.");
 
   const orbitalCss = read(path.join(app, "css", "orbital-theme.css"));
   const orbitalJs = read(path.join(app, "js", "orbital-experience.js"));
