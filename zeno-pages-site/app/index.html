@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07101D">
-<meta name="zeno-build" content="ZENO-V1.5.6-INSTALL-CONTROL">
+<meta name="zeno-build" content="ZENO-V1.5.7-INTERACTION-DIAGNOSTICS">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/zeno-desktop-192-v1-1-3.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icons/zeno-desktop-180-v1-1-3.png" sizes="180x180">
@@ -70,6 +70,10 @@
     <p class="install-app-already">Already installed? Open Zeno from the Windows Start menu or installed-apps list. Opening this web address normally stays in the browser.</p>
   </div>
   <button class="ghost-btn install-app-help-close" id="closeInstallAppHelp" type="button" aria-label="Close install instructions">×</button>
+</div>
+<div class="zeno-runtime-diagnostic" id="zenoRuntimeDiagnostic" role="alert" aria-live="assertive" hidden>
+  <div><strong id="zenoRuntimeDiagnosticTitle">Zeno could not finish starting.</strong><p id="zenoRuntimeDiagnosticMessage">A startup error prevented the controls from being connected.</p></div>
+  <button class="ghost-btn" id="zenoRuntimeDiagnosticReload" type="button">Reload Zeno</button>
 </div>
 <div class="banner" id="migrationBanner"></div>
 <div class="banner" id="storageBanner"></div>
@@ -293,8 +297,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastUndo" class="toast-undo hidden">Undo</button></div>
 <script src="js/db.js"></script>
 <script src="js/task-schedule.js"></script>
-<script src="js/install-gate.js?v=1.5.6"></script>
-<script src="js/app.js"></script>
+<script src="js/install-gate.js?v=1.5.7"></script>
+<script src="js/app.js?v=1.5.7"></script>
 <script src="js/app-experience.js?v=1.5.5"></script>
 <script src="js/project-workspace-v12-loader.js"></script>
 <script src="js/orbital-experience.js?v=1.5.5"></script>
