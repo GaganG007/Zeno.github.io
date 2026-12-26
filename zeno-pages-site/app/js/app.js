@@ -781,7 +781,7 @@ function wireZenoUnified(){
 const renderBeforeUnified=render;
 render=function(){const map={home:renderHome,projects:renderProjects,planner:renderPlanner,focus:renderFocus,insights:renderInsights,notes:renderNotes,journey:renderJourney,activity:renderActivity,review:renderWeeklyReview};(map[currentView]||renderHome)();if(currentView==='home')renderHomePreviews();if(currentView!=='notes')$('navNotesCount').textContent=data.notes.length>99?'99+':String(data.notes.length);$('topDate').textContent=dateLabel(today(),{weekday:'short',month:'short',day:'numeric',year:'numeric'});};
 const renderHomeBeforeUnified=renderHome;
-renderHome=function(){renderHomeBeforeUnified();renderHomePreviews();};
+renderHome=function(){renderHomeBeforeUnified();};
 
 
 /* ZENO 1.2.0 — planner reliability and recurring-task form wiring. */
@@ -994,8 +994,6 @@ try {
   window.__ZENO_READY__=initialise().then(()=>{
     restoreTimerState();
     renderCommandCentre();
-    renderFocusTarget();
-    renderHomePreviews();
     window.ZENO_APP_READY=true;
     window.ZENO_APP_BOOT_PHASE='ready';
   }).catch(error=>{
