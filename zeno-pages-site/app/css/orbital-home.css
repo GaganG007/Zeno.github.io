@@ -317,3 +317,6 @@ body.zeno-orbital[data-theme="light"] .card{
   body.zeno-orbital .orbital-focus-tile{min-height:180px}
 }
 @media(prefers-reduced-motion:reduce){body.zeno-orbital .orbital-hero-scene{transition:none}}
+
+/* Keep the install/startup gate authoritative over the shell layout. */
+body.zeno-orbital #app[hidden]{display:none!important}
