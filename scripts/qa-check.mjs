@@ -99,7 +99,7 @@ try {
     fail("Browser-mode motion reduction or one-time cockpit composition is missing.");
   }
   if (!html.includes('src="js/install-gate.js?v=1.5.7"') ||
-      !html.includes('src="js/app-experience.js?v=1.5.5"') ||
+      !html.includes('src="js/app-experience.js?v=1.5.8"') ||
       !html.includes('src="js/orbital-experience.js?v=1.5.5"') ||
       !html.includes('src="js/orbital-layout.js?v=1.5.5"')) {
     fail("Versioned cockpit-restoration scripts are not linked.");
