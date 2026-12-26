@@ -158,3 +158,18 @@ body.zeno-orbital .orbital-focus-label{left:15px;right:15px;top:15px}
 body.zeno-orbital .orbital-focus-instrument .timer-ring{width:min(290px,72vw)}
 }
 @media(prefers-reduced-motion:reduce){body.zeno-orbital .orbital-orbit,body.zeno-orbital .orbital-focus-atmosphere,body.zeno-orbital .orbital-project-placeholder .orbital-target-mark{animation:none!important;transform:none!important}}
+
+/* ZENO 1.5.6 — browser-mode PWA installation control. */
+body.zeno-orbital .install-app-cta{white-space:nowrap;border-color:var(--o-border-strong);background:linear-gradient(135deg,rgba(68,157,204,.22),rgba(82,111,193,.16));color:var(--o-text)}
+body.zeno-orbital .install-app-cta:hover{border-color:var(--o-accent);background:var(--o-accent-soft)}
+body.zeno-orbital .install-app-help{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:-5px 0 18px;padding:18px 20px;border:1px solid var(--o-border-strong);border-radius:16px;background:linear-gradient(145deg,var(--o-panel-raised),var(--o-panel));box-shadow:var(--o-shadow);color:var(--o-text)}
+body.zeno-orbital .install-app-help[hidden]{display:none}
+body.zeno-orbital .install-app-help-copy{min-width:0;max-width:900px}
+body.zeno-orbital .install-app-help-copy>strong{display:block;font-size:14px;letter-spacing:-.02em}
+body.zeno-orbital .install-app-help-copy p{margin:7px 0;color:var(--o-muted);font-size:12px;line-height:1.6}
+body.zeno-orbital .install-app-help-copy ol{margin:10px 0;padding-left:20px;color:var(--o-text);font-size:12px;line-height:1.85}
+body.zeno-orbital .install-app-help-copy li{padding-left:3px}
+body.zeno-orbital .install-app-help-copy b{color:var(--o-accent)}
+body.zeno-orbital .install-app-help-copy .install-app-already{margin-bottom:0;color:var(--o-muted)}
+body.zeno-orbital .install-app-help-close{flex:0 0 auto;width:32px;height:32px;padding:0;font-size:20px}
+@media(max-width:720px){body.zeno-orbital .install-app-help{padding:14px;gap:8px}body.zeno-orbital .install-app-cta{font-size:10px!important;padding:7px!important}}
