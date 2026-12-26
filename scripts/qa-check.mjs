@@ -49,7 +49,7 @@ try {
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js?v=1.5.8"')) fail("Experience layer script not linked.");
-  if (!html.includes('src="js/app.js?v=1.5.7"') ||
+  if (!html.includes('src="js/app.js?v=1.5.8"') ||
       !appJs.includes("window.ZENO_APP_SCRIPT_STARTED=true;") ||
       !appJs.includes("window.ZENO_APP_WIRED=true;") ||
       !appJs.includes("window.ZENO_APP_BOOT_PHASE='wiring';")) {
@@ -240,6 +240,10 @@ try {
   }
   pass("ZENO 1.4.0 form layout, bounded repeat-until, card contrast and checkbox behavior are covered.");
 
+  if (appJs.includes("renderHome=function(){renderHomeBeforeUnified();renderHomePreviews();};") ||
+      appJs.includes("renderCommandCentre();\n    renderFocusTarget();\n    renderHomePreviews();")) {
+    fail("Home preview and Focus target startup refreshes must not be duplicated.");
+  }
   const v12Loader = read(path.join(app, "js", "project-workspace-v12-loader.js"));
   if (!v12Loader.includes("const alreadyMigrated=") ||
       !v12Loader.includes("if(!alreadyMigrated)") ||
