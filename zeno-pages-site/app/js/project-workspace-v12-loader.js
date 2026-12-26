@@ -58,10 +58,27 @@ async function inflate(path){
   script.onload=async()=>{
    URL.revokeObjectURL(objectUrl);
    try{
-    const normalized=window.cleanState(window.data);
-    Object.assign(window.data,normalized);
-    await window.commit(()=>{},'',window.renderProjects);
-    window.renderProjects();
+    const state=window.data;
+    const alreadyMigrated=!!state &&
+     Array.isArray(state.milestones) &&
+     Array.isArray(state.projects) &&
+     state.projects.every(project=>Array.isArray(project.resources)&&Array.isArray(project.events)) &&
+     Array.isArray(state.tasks) &&
+     state.tasks.every(task=>
+      ['backlog','todo','in-progress','review','done'].includes(task.boardStatus) &&
+      Array.isArray(task.checklist) &&
+      Array.isArray(task.dependsOn)
+     );
+    if(!alreadyMigrated){
+     const normalized=window.cleanState(state);
+     Object.assign(state,normalized);
+     // Persist the V1.2 shape once, only when a real schema migration is needed.
+     // commit() renders Projects after the successful write.
+     await window.commit(()=>{},'',window.renderProjects);
+    }else{
+     // The current snapshot is already normalized; skip clone/diff/full write.
+     window.renderProjects();
+    }
     window.ZENO_V12_LOADED=true;
    }catch(error){console.error('ZENO V1.2 state migration did not complete.',error);}
   };
