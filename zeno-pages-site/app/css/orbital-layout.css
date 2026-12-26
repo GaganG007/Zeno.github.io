@@ -173,3 +173,11 @@ body.zeno-orbital .install-app-help-copy b{color:var(--o-accent)}
 body.zeno-orbital .install-app-help-copy .install-app-already{margin-bottom:0;color:var(--o-muted)}
 body.zeno-orbital .install-app-help-close{flex:0 0 auto;width:32px;height:32px;padding:0;font-size:20px}
 @media(max-width:720px){body.zeno-orbital .install-app-help{padding:14px;gap:8px}body.zeno-orbital .install-app-cta{font-size:10px!important;padding:7px!important}}
+
+/* ZENO 1.5.7 — visible startup diagnostics when a script fails before controls wire. */
+body.zeno-orbital .zeno-runtime-diagnostic{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30000;display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(760px,calc(100vw - 32px));padding:16px 18px;border:1px solid rgba(255,150,150,.42);border-radius:15px;background:rgba(35,13,18,.97);color:#fff;box-shadow:0 22px 65px rgba(0,0,0,.48)}
+body.zeno-orbital .zeno-runtime-diagnostic[hidden]{display:none}
+body.zeno-orbital .zeno-runtime-diagnostic strong{display:block;font-size:13px}
+body.zeno-orbital .zeno-runtime-diagnostic p{margin:5px 0 0;color:#f0c5cc;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+body.zeno-orbital .zeno-runtime-diagnostic button{flex:0 0 auto;border:1px solid rgba(255,255,255,.24);border-radius:9px;padding:9px 12px;color:#fff}
+@media(max-width:720px){body.zeno-orbital .zeno-runtime-diagnostic{bottom:calc(100px + env(safe-area-inset-bottom));align-items:flex-start;flex-direction:column;gap:10px}}
