@@ -8,6 +8,10 @@
   const appInstallHelp = document.getElementById('installAppHelp');
   const appInstallHelpStatus = document.getElementById('installAppHelpStatus');
   const closeInstallAppHelp = document.getElementById('closeInstallAppHelp');
+  const runtimeDiagnostic = document.getElementById('zenoRuntimeDiagnostic');
+  const runtimeDiagnosticTitle = document.getElementById('zenoRuntimeDiagnosticTitle');
+  const runtimeDiagnosticMessage = document.getElementById('zenoRuntimeDiagnosticMessage');
+  const runtimeDiagnosticReload = document.getElementById('zenoRuntimeDiagnosticReload');
   const status = document.getElementById('installGateStatus');
   const manualSteps = document.getElementById('installManualSteps');
   const updateNotice = document.getElementById('zenoUpdateNotice');
@@ -43,6 +47,37 @@
     if (installButton) installButton.hidden = true;
     if (status) status.textContent = 'Zeno’s desktop workspace is available on a PC. Open this page in Chrome or Edge on your computer.';
   }
+
+  function showRuntimeDiagnostic(title, message) {
+    if (!runtimeDiagnostic) return;
+    if (runtimeDiagnosticTitle) runtimeDiagnosticTitle.textContent = title || 'Zeno could not finish starting.';
+    if (runtimeDiagnosticMessage) runtimeDiagnosticMessage.textContent = message || 'A startup error prevented the controls from being connected.';
+    runtimeDiagnostic.hidden = false;
+    console.error('[ZENO startup diagnostic]', title, message);
+  }
+  runtimeDiagnosticReload?.addEventListener('click', () => window.location.reload());
+  window.addEventListener('error', event => {
+    if (!workspaceAllowed) return;
+    const source = String(event.filename || '').split('/').pop();
+    const location = source ? ' (' + source + (event.lineno ? ':' + event.lineno : '') + ')' : '';
+    showRuntimeDiagnostic('Zeno encountered a JavaScript error.', String(event.message || 'Unknown script error') + location);
+  });
+  window.addEventListener('unhandledrejection', event => {
+    if (!workspaceAllowed) return;
+    const reason = event.reason;
+    const message = reason && reason.message ? reason.message : String(reason || 'Unknown asynchronous error');
+    showRuntimeDiagnostic('Zeno failed while loading your workspace.', message.slice(0, 220));
+  });
+  window.addEventListener('load', () => {
+    window.setTimeout(() => {
+      if (!workspaceAllowed || runtimeDiagnostic && !runtimeDiagnostic.hidden) return;
+      if (!window.ZENO_APP_SCRIPT_STARTED) {
+        showRuntimeDiagnostic('Zeno’s core script did not start.', 'Chrome loaded the page, but js/app.js did not execute. This is usually a cached or blocked script response.');
+      } else if (!window.ZENO_APP_WIRED) {
+        showRuntimeDiagnostic('Zeno could not connect its controls.', window.ZENO_APP_BOOT_ERROR || 'The app script started but stopped before its click and form handlers were connected.');
+      }
+    }, 1800);
+  }, { once: true });
 
   let deferredInstallPrompt = null;
   function showInstallHelp(message) {
