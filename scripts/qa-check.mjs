@@ -43,9 +43,9 @@ try {
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("mutation-observer-fix")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.version || "").includes("orbital-home-dashboard")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v31-mutation-observer-fix")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v32-orbital-home-dashboard")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js?v=1.5.8"')) fail("Experience layer script not linked.");
@@ -101,7 +101,7 @@ try {
   if (!html.includes('src="js/install-gate.js?v=1.5.7"') ||
       !html.includes('src="js/app-experience.js?v=1.5.8"') ||
       !html.includes('src="js/orbital-experience.js?v=1.5.9"') ||
-      !html.includes('src="js/orbital-layout.js?v=1.5.5"')) {
+      !html.includes('src="js/orbital-layout.js?v=2.0.0"')) {
     fail("Versioned cockpit-restoration scripts are not linked.");
   }
   pass("Browser mode retains the Orbital theme, planner enhancements and structural cockpit while reducing continuous effects.");
@@ -168,7 +168,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.5.9-MUTATION-OBSERVER-FIX"')) fail("App build tag does not match the cockpit-restored release.");
+  if (!html.includes('content="ZENO-V1.6.0-ORBITAL-OS-2.0-HOME-DASHBOARD"')) fail("App build tag does not match the cockpit-restored release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -310,12 +310,13 @@ try {
   }
   pass("ORBITAL colour system, space identity, 3D motion layer, accessibility and PWA assets are covered.");
 
+  const homeCss = read(path.join(app, "css", "orbital-home.css"));
   const layoutCss = read(path.join(app, "css", "orbital-layout.css"));
   const layoutJs = read(path.join(app, "js", "orbital-layout.js"));
   if (!html.includes('href="css/orbital-layout.css"') ||
-      !html.includes('src="js/orbital-layout.js?v=1.5.5"') ||
+      !html.includes('src="js/orbital-layout.js?v=2.0.0"') ||
       !sw.includes("./css/orbital-layout.css") ||
-      !sw.includes("./js/orbital-layout.js?v=1.5.5")) fail("ORBITAL cockpit assets are not linked and precached.");
+      !sw.includes("./js/orbital-layout.js?v=2.0.0")) fail("ORBITAL cockpit assets are not linked and precached.");
   for (const feature of ["orbital-dashboard-grid","orbital-support-grid","orbital-project-system","orbital-planner-console","orbital-focus-instrument"]) {
     if (!layoutJs.includes(feature) && !layoutCss.includes(feature)) fail("Missing structural screen design: " + feature);
   }
@@ -324,6 +325,8 @@ try {
       !layoutCss.includes(".orbital-focus-atmosphere") ||
       !layoutCss.includes("@media(max-width:720px)")) fail("Desktop composition, project workspace, 3D focus scene or responsive layout is missing.");
   pass("ORBITAL 1.5.1 structural screen composition and responsive cockpit layouts are covered.");
+  if (!html.includes('href="css/orbital-home.css?v=2.0.0"') || !sw.includes("./css/orbital-home.css?v=2.0.0") || !homeCss.includes("--z-glass:") || !homeCss.includes("--z-emerald:") || !homeCss.includes(".orbital-dynamic-island") || !layoutJs.includes("orbital-week-preview") || !layoutJs.includes("Command Center")) fail("ORBITAL OS 2.0 global tokens, Dynamic Island or Home telemetry composition is missing.");
+  pass("ORBITAL OS 2.0 tokens, Dynamic Island and Home dashboard composition are linked.");
 
 } catch (error) {
   console.error(error);
