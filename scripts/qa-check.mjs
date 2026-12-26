@@ -41,9 +41,9 @@ try {
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("cockpit-restored")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.version || "").includes("install-control")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v27-cockpit-restored")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v28-install-control")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js?v=1.5.5"')) fail("Experience layer script not linked.");
@@ -57,10 +57,19 @@ try {
       installGate.includes("window.ZENO_ALLOW_WORKSPACE = isStandalone;")) {
     fail("Desktop browser fallback or shared update controls are missing from the install gate.");
   }
-  if (!html.includes('src="js/install-gate.js?v=1.5.4"') ||
-      !sw.includes("./js/install-gate.js?v=1.5.4")) {
+  if (!html.includes('src="js/install-gate.js?v=1.5.6"') ||
+      !sw.includes("./js/install-gate.js?v=1.5.6")) {
     fail("Versioned install-gate cache bypass is missing.");
   }
+  if (!html.includes('id="installAppButton"') ||
+      !html.includes('id="installAppHelp"') ||
+      !installGate.includes("appInstallButton?.addEventListener('click'") ||
+      !installGate.includes("promptEvent.prompt()") ||
+      !installGate.includes("Chrome has not provided a one-click install prompt")) {
+    fail("Browser-mode PWA install button or Chrome-menu fallback is missing.");
+  }
+  pass("Desktop browser mode exposes a direct PWA install control and menu fallback.");
+
   const appExperience = read(path.join(app, "js", "app-experience.js"));
   const orbitalExperience = read(path.join(app, "js", "orbital-experience.js"));
   const orbitalLayout = read(path.join(app, "js", "orbital-layout.js"));
@@ -146,7 +155,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.5.5-COCKPIT-RESTORED"')) fail("App build tag does not match the cockpit-restored release.");
+  if (!html.includes('content="ZENO-V1.5.6-INSTALL-CONTROL"')) fail("App build tag does not match the cockpit-restored release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
