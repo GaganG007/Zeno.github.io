@@ -49,7 +49,7 @@ try {
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js?v=1.5.8"')) fail("Experience layer script not linked.");
-  if (!html.includes('src="js/app.js?v=1.5.8"') ||
+  if (!html.includes('src="js/app.js?v=1.6.1"') ||
       !appJs.includes("window.ZENO_APP_SCRIPT_STARTED=true;") ||
       !appJs.includes("window.ZENO_APP_WIRED=true;") ||
       !appJs.includes("window.ZENO_APP_BOOT_PHASE='wiring';")) {
@@ -101,7 +101,7 @@ try {
   if (!html.includes('src="js/install-gate.js?v=1.5.7"') ||
       !html.includes('src="js/app-experience.js?v=1.5.8"') ||
       !html.includes('src="js/orbital-experience.js?v=1.5.9"') ||
-      !html.includes('src="js/orbital-layout.js?v=2.0.0"')) {
+      !html.includes('src="js/orbital-layout.js?v=2.0.1"')) {
     fail("Versioned cockpit-restoration scripts are not linked.");
   }
   pass("Browser mode retains the Orbital theme, planner enhancements and structural cockpit while reducing continuous effects.");
@@ -168,7 +168,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.6.0-ORBITAL-OS-2.0-HOME-DASHBOARD"')) fail("App build tag does not match the cockpit-restored release.");
+  if (!html.includes('content="ZENO-V1.6.1-ORBITAL-OS-2.0-SHELL-GLASS-FIX"')) fail("App build tag does not match the cockpit-restored release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -314,9 +314,9 @@ try {
   const layoutCss = read(path.join(app, "css", "orbital-layout.css"));
   const layoutJs = read(path.join(app, "js", "orbital-layout.js"));
   if (!html.includes('href="css/orbital-layout.css"') ||
-      !html.includes('src="js/orbital-layout.js?v=2.0.0"') ||
+      !html.includes('src="js/orbital-layout.js?v=2.0.1"') ||
       !sw.includes("./css/orbital-layout.css") ||
-      !sw.includes("./js/orbital-layout.js?v=2.0.0")) fail("ORBITAL cockpit assets are not linked and precached.");
+      !sw.includes("./js/orbital-layout.js?v=2.0.1")) fail("ORBITAL cockpit assets are not linked and precached.");
   for (const feature of ["orbital-dashboard-grid","orbital-support-grid","orbital-project-system","orbital-planner-console","orbital-focus-instrument"]) {
     if (!layoutJs.includes(feature) && !layoutCss.includes(feature)) fail("Missing structural screen design: " + feature);
   }
@@ -325,8 +325,23 @@ try {
       !layoutCss.includes(".orbital-focus-atmosphere") ||
       !layoutCss.includes("@media(max-width:720px)")) fail("Desktop composition, project workspace, 3D focus scene or responsive layout is missing.");
   pass("ORBITAL 1.5.1 structural screen composition and responsive cockpit layouts are covered.");
-  if (!html.includes('href="css/orbital-home.css?v=2.0.0"') || !sw.includes("./css/orbital-home.css?v=2.0.0") || !homeCss.includes("--z-glass:") || !homeCss.includes("--z-emerald:") || !homeCss.includes(".orbital-dynamic-island") || !layoutJs.includes("orbital-week-preview") || !layoutJs.includes("Command Center")) fail("ORBITAL OS 2.0 global tokens, Dynamic Island or Home telemetry composition is missing.");
+  if (!html.includes('href="css/orbital-home.css?v=2.0.1"') || !sw.includes("./css/orbital-home.css?v=2.0.1") || !homeCss.includes("--z-glass:") || !homeCss.includes("--z-emerald:") || !homeCss.includes(".orbital-dynamic-island") || !layoutJs.includes("orbital-week-preview") || !layoutJs.includes("Command Center")) fail("ORBITAL OS 2.0 global tokens, Dynamic Island or Home telemetry composition is missing.");
   pass("ORBITAL OS 2.0 tokens, Dynamic Island and Home dashboard composition are linked.");
+
+  if (!homeCss.includes("#app{") ||
+      !homeCss.includes("display:flex!important") ||
+      !homeCss.includes("position:sticky!important") ||
+      !homeCss.includes("width:240px") ||
+      !homeCss.includes("height:calc(100vh - 24px)") ||
+      !homeCss.includes("rgba(11,18,28,.55)") ||
+      !homeCss.includes("backdrop-filter:blur(22px)") ||
+      !homeCss.includes(".orbital-earth-sphere") ||
+      !homeCss.includes("min-height:188px") ||
+      !layoutJs.includes("orbital-earth-sphere") ||
+      !appJs.includes("zeno.sidebar.layout.version")) {
+    fail("ORBITAL shell flow, expanded sidebar default, CSS Earth, focus clearance or glass transparency fix is missing.");
+  }
+  pass("ORBITAL shell flow, expanded sidebar default, atmospheric Earth, focus clearance and glass tokens are covered.");
 
 } catch (error) {
   console.error(error);
