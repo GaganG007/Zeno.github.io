@@ -82,13 +82,28 @@
   }
 
   var orbitalLink = document.querySelector('link[data-orbital-theme]');
+  var orbitalHeadObserver = null;
   function moveOrbitalStylesLast() {
     var workspaceTheme = document.getElementById('project-workspace-v12-theme');
-    if (workspaceTheme && orbitalLink && workspaceTheme.nextElementSibling !== orbitalLink) document.head.appendChild(orbitalLink);
+    if (!workspaceTheme || !orbitalLink) return;
+
+    // Keep the ORBITAL stylesheet directly after the asynchronously injected
+    // workspace stylesheet. The loader's script element may follow both.
+    if (workspaceTheme.nextElementSibling !== orbitalLink) {
+      document.head.insertBefore(orbitalLink, workspaceTheme.nextElementSibling);
+    }
+
+    // The stylesheet order is now correct. Disconnect so later head changes
+    // cannot repeatedly move the same link and retrigger this observer.
+    if (workspaceTheme.nextElementSibling === orbitalLink && orbitalHeadObserver) {
+      orbitalHeadObserver.disconnect();
+      orbitalHeadObserver = null;
+    }
   }
   if (orbitalLink) {
+    orbitalHeadObserver = new MutationObserver(moveOrbitalStylesLast);
+    orbitalHeadObserver.observe(document.head, { childList: true });
     moveOrbitalStylesLast();
-    new MutationObserver(moveOrbitalStylesLast).observe(document.head, { childList: true });
   }
 
   // Keep the visual identity and hero scene in browser mode, but skip continuous
