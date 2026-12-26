@@ -43,12 +43,12 @@ try {
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("interaction-diagnostics")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.version || "").includes("startup-performance")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v29-interaction-diagnostics")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v30-startup-performance")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
-  if (!html.includes('src="js/app-experience.js?v=1.5.5"')) fail("Experience layer script not linked.");
+  if (!html.includes('src="js/app-experience.js?v=1.5.8"')) fail("Experience layer script not linked.");
   if (!html.includes('src="js/app.js?v=1.5.7"') ||
       !appJs.includes("window.ZENO_APP_SCRIPT_STARTED=true;") ||
       !appJs.includes("window.ZENO_APP_WIRED=true;") ||
@@ -168,7 +168,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.5.7-INTERACTION-DIAGNOSTICS"')) fail("App build tag does not match the cockpit-restored release.");
+  if (!html.includes('content="ZENO-V1.5.8-STARTUP-PERFORMANCE"')) fail("App build tag does not match the cockpit-restored release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -240,10 +240,23 @@ try {
   }
   pass("ZENO 1.4.0 form layout, bounded repeat-until, card contrast and checkbox behavior are covered.");
 
+  const v12Loader = read(path.join(app, "js", "project-workspace-v12-loader.js"));
+  if (!v12Loader.includes("const alreadyMigrated=") ||
+      !v12Loader.includes("if(!alreadyMigrated)") ||
+      !v12Loader.includes("window.renderProjects();") ||
+      v12Loader.includes("await window.commit(()=>{},'',window.renderProjects);\n    window.renderProjects();")) {
+    fail("V1.2 must skip repeat full-snapshot commits on already-migrated launches and render Projects once.");
+  }
+  if (!experience.includes("var maxAttempts = Math.min(24,") ||
+      !experience.includes("if (currentMonth === previousMonth) return false;")) {
+    fail("Planner date jumps must be bounded and stop on a no-progress month navigation.");
+  }
+  pass("V1.2 migration is one-time, Projects is not rendered twice, and planner jumps are bounded.");
+
   const workspaceJs = gunzipSync(fs.readFileSync(path.join(app, "js", "project-workspace-v12.js.gz"))).toString("utf8");
   const workspaceCss = gunzipSync(fs.readFileSync(path.join(app, "css", "project-workspace-v12.css.gz"))).toString("utf8");
   if (!html.includes('id="taskWorkspaceFields"') ||
-      !html.includes('src="js/project-workspace-v12-loader.js"') ||
+      !html.includes('src="js/project-workspace-v12-loader.js?v=1.5.8"') ||
       !appJs.includes("window.__ZENO_READY__") ||
       !appJs.includes("boardStatus:scope==='goal'") ||
       !appJs.includes("milestones:[]") ||
