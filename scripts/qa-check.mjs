@@ -168,7 +168,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V1.5.9-MUTATION-OBSERVER-FIX"')) fail("App build tag does not match the cockpit-restored release.");
+  if (!html.includes('content="ZENO-V1.6.0-ORBITAL-OS-2.0-HOME-DASHBOARD"')) fail("App build tag does not match the cockpit-restored release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -314,7 +314,7 @@ try {
   const layoutCss = read(path.join(app, "css", "orbital-layout.css"));
   const layoutJs = read(path.join(app, "js", "orbital-layout.js"));
   if (!html.includes('href="css/orbital-layout.css"') ||
-      !html.includes('src="js/orbital-layout.js?v=1.5.5"') ||
+      !html.includes('src="js/orbital-layout.js?v=2.0.0"') ||
       !sw.includes("./css/orbital-layout.css") ||
       !sw.includes("./js/orbital-layout.js?v=2.0.0")) fail("ORBITAL cockpit assets are not linked and precached.");
   for (const feature of ["orbital-dashboard-grid","orbital-support-grid","orbital-project-system","orbital-planner-console","orbital-focus-instrument"]) {
