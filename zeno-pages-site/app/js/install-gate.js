@@ -4,6 +4,10 @@
   const app = document.getElementById('app');
   const gate = document.getElementById('installGate');
   const installButton = document.getElementById('installZenoButton');
+  const appInstallButton = document.getElementById('installAppButton');
+  const appInstallHelp = document.getElementById('installAppHelp');
+  const appInstallHelpStatus = document.getElementById('installAppHelpStatus');
+  const closeInstallAppHelp = document.getElementById('closeInstallAppHelp');
   const status = document.getElementById('installGateStatus');
   const manualSteps = document.getElementById('installManualSteps');
   const updateNotice = document.getElementById('zenoUpdateNotice');
@@ -27,6 +31,7 @@
   const workspaceAllowed = isDesktopPlatform || isStandalone;
   window.ZENO_BROWSER_MODE = isDesktopPlatform && !isStandalone;
   window.ZENO_ALLOW_WORKSPACE = workspaceAllowed;
+  if (appInstallButton) appInstallButton.hidden = !isDesktopPlatform || isStandalone;
   if (workspaceAllowed) {
     if (app) app.hidden = false;
     if (gate) gate.hidden = true;
@@ -40,6 +45,38 @@
   }
 
   let deferredInstallPrompt = null;
+  function showInstallHelp(message) {
+    if (appInstallHelpStatus && message) appInstallHelpStatus.textContent = message;
+    if (appInstallHelp) appInstallHelp.hidden = false;
+  }
+  closeInstallAppHelp?.addEventListener('click', () => {
+    if (appInstallHelp) appInstallHelp.hidden = true;
+  });
+  appInstallButton?.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) {
+      showInstallHelp('Chrome has not provided a one-click install prompt. Use the browser menu steps below. If Zeno is already installed, launch the existing app from the Windows Start menu.');
+      return;
+    }
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    appInstallButton.disabled = true;
+    try {
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice?.outcome === 'accepted') {
+        showInstallHelp('Zeno is being installed. When Chrome finishes, open it from the Start menu or desktop shortcut.');
+        appInstallButton.textContent = 'Installing…';
+      } else {
+        showInstallHelp("Installation was cancelled. You can try again from Chrome's app-install option in the browser menu.");
+        appInstallButton.textContent = 'Install Zeno';
+      }
+    } catch (error) {
+      console.warn('Zeno install prompt could not be opened:', error);
+      showInstallHelp("Use Chrome's three-dot menu → Cast, save and share → Install page as app.");
+    } finally {
+      appInstallButton.disabled = false;
+    }
+  });
   window.addEventListener('beforeinstallprompt', event => {
     if (!isDesktopPlatform) return;
     event.preventDefault();
@@ -49,6 +86,7 @@
       installButton.textContent = 'Install Zeno on this PC';
     }
     if (status) status.textContent = 'Zeno is ready to install. Select the button to add it to your PC.';
+    if (appInstallButton) { appInstallButton.hidden = false; appInstallButton.disabled = false; appInstallButton.textContent = 'Install Zeno'; }
   });
 
   installButton?.addEventListener('click', async () => {
@@ -76,6 +114,8 @@
 
   window.addEventListener('appinstalled', () => {
     if (status) status.textContent = 'Zeno has been installed. Open it from your desktop or installed-apps menu.';
+    if (appInstallButton) appInstallButton.hidden = true;
+    showInstallHelp('Zeno has been installed. Close this browser tab and launch Zeno from the Windows Start menu or desktop shortcut.');
     if (installButton) {
       installButton.textContent = 'Zeno installed';
       installButton.disabled = true;
