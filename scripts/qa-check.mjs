@@ -331,6 +331,7 @@ try {
   if (!homeCss.includes("#app{") ||
       !homeCss.includes("display:flex!important") ||
       !homeCss.includes("position:sticky!important") ||
+      !homeCss.includes("#app[hidden]{display:none!important}") ||
       !homeCss.includes("width:240px") ||
       !homeCss.includes("height:calc(100vh - 24px)") ||
       !homeCss.includes("rgba(11,18,28,.55)") ||
