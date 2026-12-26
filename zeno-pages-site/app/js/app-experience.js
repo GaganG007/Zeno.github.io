@@ -263,16 +263,27 @@
       var target = parseDateKeyV120(key);
       if (!target) return false;
       var targetMonth = target.getFullYear() * 12 + target.getMonth();
-      for (var attempt = 0; attempt < 2400; attempt += 1) {
+      var initialMonth = getDisplayedMonthV120();
+      if (!initialMonth) return false;
+      var initialIndex = initialMonth.getFullYear() * 12 + initialMonth.getMonth();
+      // Planner toolbar jumps should be short. Never spin through hundreds of
+      // full calendar renders, and stop if a synthetic click makes no progress.
+      var maxAttempts = Math.min(24, Math.abs(targetMonth - initialIndex) + 1);
+      var previousMonth = null;
+      for (var attempt = 0; attempt < maxAttempts; attempt += 1) {
         var displayed = getDisplayedMonthV120();
         if (!displayed) return false;
         var currentMonth = displayed.getFullYear() * 12 + displayed.getMonth();
         var delta = targetMonth - currentMonth;
         if (!delta) break;
+        if (currentMonth === previousMonth) return false;
         var monthButton = document.getElementById(delta > 0 ? 'nextMonth' : 'prevMonth');
         if (!monthButton) return false;
+        previousMonth = currentMonth;
         monthButton.click();
       }
+      var finalMonth = getDisplayedMonthV120();
+      if (!finalMonth || finalMonth.getFullYear() * 12 + finalMonth.getMonth() !== targetMonth) return false;
       var cell = grid.querySelector('.cal-day[data-date="' + key + '"]');
       if (!cell) return false;
       cell.click();
