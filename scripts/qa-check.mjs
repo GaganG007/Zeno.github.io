@@ -355,9 +355,9 @@ try {
   }
   pass("Dark-only theme lock and spring-animated collapsible sidebar are covered.");
 
-  if (!orbitalV2Css.includes("width 380ms cubic-bezier(.22,1,.36,1)") ||
+  if (!orbitalV2Css.includes("width 300ms cubic-bezier(.2,0,0,1)") ||
       !orbitalV2Css.includes("#app.collapsed .sidebar{") ||
-      !orbitalV2Css.includes("width:72px!important") ||
+      !orbitalV2Css.includes("width:68px!important;min-width:68px!important;max-width:68px!important") ||
       !orbitalV2Css.includes("opacity 120ms ease,transform 160ms ease") ||
       !orbitalV2Css.includes("transition-delay:300ms") ||
       !orbitalV2Css.includes("width:44px!important;height:44px!important") ||
