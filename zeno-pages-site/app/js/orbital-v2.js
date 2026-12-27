@@ -1,4 +1,4 @@
-/* ZENO ORBITAL OS v2.0 — Progressive visual enhancement layer v2.2.0 (no storage/route changes). */
+/* ZENO ORBITAL OS v2.0 — Progressive visual enhancement layer v2.2.7 (no storage/route changes). */
 (function () {
   'use strict';
   if (window.ZENO_ALLOW_WORKSPACE !== true) return;
@@ -19,11 +19,22 @@
 
   function enhanceBrand() {
     var brandMark = doc.querySelector('.brand-mark');
-    if (brandMark && !brandMark.querySelector('.v2-brand-planet')) {
-      brandMark.innerHTML = '<img class="v2-brand-planet" src="assets/images/orbital-brand-planet.webp" alt="ZENO ringed planet">';
+    if (brandMark) {
+      var planet = brandMark.querySelector('img');
+      if (!planet) {
+        planet = doc.createElement('img');
+        brandMark.insertBefore(planet, brandMark.firstChild);
+      }
+      planet.className = 'v2-brand-planet';
+      planet.src = 'assets/images/orbital-brand-planet.webp';
+      planet.alt = '';
+      planet.setAttribute('aria-hidden', 'true');
     }
     var brandSub = doc.querySelector('.brand-sub');
-    if (brandSub) brandSub.textContent = 'ORBITAL OS v2.0';
+    if (brandSub) {
+      brandSub.textContent = '';
+      brandSub.hidden = true;
+    }
     var labels = doc.querySelectorAll('.sidebar .nav-label');
     if (labels[0]) labels[0].textContent = 'WORKSPACE';
     if (labels[1]) labels[1].textContent = 'FLIGHT LOG';
