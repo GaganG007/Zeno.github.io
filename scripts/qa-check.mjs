@@ -407,17 +407,18 @@ try {
   }
   pass("Collapsed planet and bare sidebar-toggle crossfade, transparent hit area and floating tooltip are covered.");
 
-} catch (error) {
-  console.error(error);
-  process.exitCode = 1;
-}
-
   if (!orbitalV2Css.includes(".sidebar-logo-toggle:hover .sidebar-logo-toggle-icon") ||
       !orbitalV2Css.includes("pointer-events:auto!important;cursor:pointer!important") ||
       !orbitalV2Css.includes("stroke:#e2e8f0!important;z-index:2!important") ||
-      !orbitalV2Css.includes("display:block!important;visibility:visible!important;opacity:1!important") ||
+      !orbitalV2Css.includes("display:block!important;visibility:visible!important;overflow:visible!important") ||
+      !orbitalV2Css.includes("opacity:1!important;") ||
       !orbitalV2Css.includes("width:68px!important;min-width:68px!important;max-width:68px!important") ||
       !orbitalV2Css.includes("z-index:9999!important")) {
     fail("Collapsed logo toggle hit target, visible hover SVG, 68px rail or tooltip stacking is broken.");
   }
   pass("ZENO 2.2.6 shared logo-toggle hit target and hover-visible PanelLeftOpen icon are covered.");
+
+} catch (error) {
+  console.error(error);
+  process.exitCode = 1;
+}
