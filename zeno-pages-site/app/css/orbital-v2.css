@@ -2095,3 +2095,12 @@ body.zeno-orbital #app.collapsed .sidebar .brand-mark.v2-sidebar-planet-pulse im
   body.zeno-orbital #app .sidebar *,
   body.zeno-orbital #app .main{transition:none!important;animation:none!important;scroll-behavior:auto!important;will-change:auto!important}
 }
+
+/* Keep the hover toggle centered over the planet in the compact rail. */
+body.zeno-orbital #app.collapsed .sidebar .collapse-btn{
+  left:50%!important;right:auto!important;transform:translateX(-50%) scale(.92)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand:hover .collapse-btn,
+body.zeno-orbital #app.collapsed .sidebar .brand:focus-within .collapse-btn{
+  transform:translateX(-50%) scale(1)!important;
+}
