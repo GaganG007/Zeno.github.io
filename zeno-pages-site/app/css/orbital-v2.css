@@ -2396,3 +2396,87 @@ body.zeno-orbital #app.collapsed .sidebar .brand-mark:focus-within::after{
     transition:none!important;
   }
 }
+
+
+/* ZENO 2.2.5 — one real hit target for the planet / PanelLeftOpen hover swap. */
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:44px!important;height:44px!important;min-width:44px!important;flex:0 0 44px!important;
+  margin:0 auto!important;padding:0!important;cursor:pointer!important;
+  color:#e2e8f0!important;background:transparent!important;background-color:transparent!important;
+  border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+  overflow:visible!important;isolation:isolate!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:hover,
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:focus-visible{
+  color:#e2e8f0!important;background:transparent!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle img.v2-brand-planet,
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle img{
+  position:absolute!important;inset:0!important;margin:auto!important;
+  display:block!important;width:44px!important;height:44px!important;object-fit:contain!important;
+  opacity:1!important;transform:scale(1)!important;pointer-events:none!important;
+  transition:opacity 160ms ease,transform 180ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle .sidebar-logo-toggle-icon{
+  position:absolute!important;inset:0!important;margin:auto!important;
+  display:block!important;width:22px!important;height:22px!important;
+  color:#e2e8f0!important;stroke:#e2e8f0!important;z-index:2!important;
+  opacity:0!important;visibility:visible!important;transform:scale(.85)!important;
+  pointer-events:none!important;overflow:visible!important;
+  transition:opacity 160ms ease,transform 180ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:hover img,
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:focus-visible img{
+  opacity:0!important;transform:scale(.85)!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:hover .sidebar-logo-toggle-icon,
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:focus-visible .sidebar-logo-toggle-icon{
+  opacity:1!important;visibility:visible!important;transform:scale(1)!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle::after{
+  content:attr(data-tooltip)!important;position:absolute!important;left:calc(100% + 10px)!important;top:50%!important;
+  z-index:9999!important;padding:7px 11px!important;border:1px solid rgba(133,211,224,.2)!important;
+  border-radius:999px!important;color:#e8fbff!important;background:rgba(10,22,34,.94)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.24)!important;
+  backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+  font:500 11px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.01em!important;white-space:nowrap!important;
+  opacity:0!important;pointer-events:none!important;transform:translate3d(-3px,-50%,0)!important;
+  transition:opacity 140ms ease,transform 160ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:hover::after,
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:focus-visible::after{
+  opacity:1!important;transform:translate3d(0,-50%,0)!important;
+}
+/* Compact 68px rail: stable icon centers and a footer stack without count badges. */
+body.zeno-orbital #app .sidebar{
+  transition:width 300ms cubic-bezier(.2,0,0,1),min-width 300ms cubic-bezier(.2,0,0,1),
+    max-width 300ms cubic-bezier(.2,0,0,1),flex-basis 300ms cubic-bezier(.2,0,0,1),
+    padding 300ms cubic-bezier(.2,0,0,1),border-radius 300ms cubic-bezier(.2,0,0,1)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar{
+  width:68px!important;min-width:68px!important;max-width:68px!important;flex:0 0 68px!important;
+  overflow:visible!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand{width:100%!important;justify-content:center!important;padding:5px 0 12px!important;overflow:visible!important}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark,
+body.zeno-orbital #app.collapsed .sidebar .sidebar-logo-toggle{width:44px!important;height:44px!important;margin:0 auto!important}
+body.zeno-orbital #app.collapsed .sidebar .nav{width:100%!important;align-items:center!important;gap:4px!important}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn{width:44px!important;height:44px!important;min-width:44px!important;margin:0 auto!important;position:relative!important}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn .nav-ico{position:static!important;left:auto!important;right:auto!important;margin:0 auto!important;transform:none!important}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn .nav-count,
+body.zeno-orbital #app.collapsed .sidebar .nav-btn::after{display:none!important;opacity:0!important}
+body.zeno-orbital #app.collapsed .sidebar .v2-nav-indicator{left:50%!important;right:auto!important;width:44px!important;margin-left:-22px!important}
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-dock{
+  display:flex!important;flex-direction:column-reverse!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;padding:12px 0 2px!important;margin:8px auto 0!important;overflow:visible!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .v2-settings-btn,
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-mark{display:grid!important;place-items:center!important;margin:0 auto!important}
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-mark{width:40px!important;height:40px!important;border-radius:50%!important}
+@media(prefers-reduced-motion:reduce){
+  body.zeno-orbital #app .sidebar .sidebar-logo-toggle img,
+  body.zeno-orbital #app .sidebar .sidebar-logo-toggle-icon,
+  body.zeno-orbital #app .sidebar .sidebar-logo-toggle::after{transition:none!important}
+}
