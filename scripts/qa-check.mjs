@@ -45,7 +45,7 @@ try {
 
   if (!String(manifest.version || "").includes("orbital-home-dashboard")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v42-sidebar-logo-hover-fix")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v43-clean-collapsed-planet")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js?v=1.5.9"')) fail("Experience layer script not linked.");
@@ -168,7 +168,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V2.2.6-SIDEBAR-LOGO-HOVER-FIX"')) fail("App build tag does not match the sidebar alignment release.");
+  if (!html.includes('content="ZENO-V2.2.7-CLEAN-COLLAPSED-PLANET"')) fail("App build tag does not match the sidebar alignment release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -380,9 +380,9 @@ try {
       !orbitalV2Css.includes("flex:0 0 20px!important") ||
       !orbitalV2Css.includes("display:none!important;width:0!important") ||
       !orbitalV2Css.includes("gap:12px!important;padding:12px 0 2px!important") ||
-      !orbitalV2Js.includes("ORBITAL OS v2.0") ||
+      orbitalV2Js.includes("ORBITAL OS v2.0") ||
       !html.includes('ZENO-V2.2.6-SIDEBAR-LOGO-HOVER-FIX') ||
-      !html.includes('orbital-v2.css?v=2.2.8') ||
+      !html.includes('orbital-v2.css?v=2.2.9') ||
       !sw.includes("zeno-app-shell-v42-sidebar-logo-hover-fix")) {
     fail("Sidebar icon/text alignment, readable brand, bounded nav scrolling or compact footer alignment is missing.");
   }
@@ -422,3 +422,16 @@ try {
   console.error(error);
   process.exitCode = 1;
 }
+
+  if (!orbitalV2Js.includes("planet.className = 'v2-brand-planet'") ||
+      !orbitalV2Js.includes("brandSub.hidden = true") ||
+      !orbitalV2Css.includes("#app.collapsed .sidebar .brand-mark:hover") ||
+      !orbitalV2Css.includes("background:transparent!important;background-color:transparent!important") ||
+      !orbitalV2Css.includes("width:44px!important;height:44px!important") ||
+      !orbitalV2Css.includes("width:22px!important;height:22px!important;display:block!important") ||
+      !html.includes('src="assets/images/orbital-brand-planet.webp" class="v2-brand-planet"') ||
+      !html.includes('js/orbital-v2.js?v=2.2.2') ||
+      !sw.includes("zeno-app-shell-v43-clean-collapsed-planet")) {
+    fail("Clean centered collapsed planet, removed ORBITAL subtitle, no-square hover surface or preserved SVG toggle is missing.");
+  }
+  pass("ZENO 2.2.7 clean collapsed planet centering and subtitle removal are covered.");
