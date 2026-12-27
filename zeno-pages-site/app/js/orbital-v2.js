@@ -23,7 +23,7 @@
       brandMark.innerHTML = '<img class="v2-brand-planet" src="assets/images/orbital-brand-planet.webp" alt="ZENO ringed planet">';
     }
     var brandSub = doc.querySelector('.brand-sub');
-    if (brandSub) brandSub.textContent = 'ORBITAL / PERSONAL OPERATING SYSTEM';
+    if (brandSub) brandSub.textContent = 'ORBITAL OS v2.0';
     var labels = doc.querySelectorAll('.sidebar .nav-label');
     if (labels[0]) labels[0].textContent = 'WORKSPACE';
     if (labels[1]) labels[1].textContent = 'FLIGHT LOG';
