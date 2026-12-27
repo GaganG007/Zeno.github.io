@@ -2588,3 +2588,19 @@ body.zeno-orbital #app.collapsed .sidebar .brand-mark:focus-visible .sidebar-log
 body.zeno-orbital #app.collapsed .sidebar .sidebar-logo-toggle::after{
   z-index:9999!important;
 }
+
+
+/* ZENO 2.2.8 — visible in-app service-worker update prompt. */
+.zeno-update-notice{
+  position:relative;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  margin:12px 0 16px;padding:13px 16px;border:1px solid rgba(91,224,229,.28);border-radius:14px;
+  background:linear-gradient(110deg,rgba(20,54,68,.94),rgba(12,26,42,.96));
+  box-shadow:0 12px 30px rgba(0,0,0,.2);color:#e8f7fb;
+}
+.zeno-update-notice[hidden]{display:none!important}
+.zeno-update-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.zeno-update-copy strong{font-size:13px;font-weight:700;letter-spacing:.01em}
+.zeno-update-copy span{font-size:12px;line-height:1.45;color:#b8cbd5}
+.zeno-update-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.zeno-update-actions button{white-space:nowrap}
+@media(max-width:640px){.zeno-update-notice{align-items:flex-start;flex-direction:column}.zeno-update-actions{width:100%;justify-content:flex-end}}
