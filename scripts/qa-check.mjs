@@ -381,9 +381,9 @@ try {
       !orbitalV2Css.includes("display:none!important;width:0!important") ||
       !orbitalV2Css.includes("gap:12px!important;padding:12px 0 2px!important") ||
       !orbitalV2Js.includes("ORBITAL OS v2.0") ||
-      !html.includes('ZENO-V2.2.3-SIDEBAR-ALIGNMENT-FIX') ||
+      !html.includes('ZENO-V2.2.4-BARE-PLANET-TOGGLE') ||
       !html.includes('orbital-v2.css?v=2.2.6') ||
-      !sw.includes("zeno-app-shell-v39-sidebar-alignment-fix")) {
+      !sw.includes("zeno-app-shell-v40-bare-planet-toggle")) {
     fail("Sidebar icon/text alignment, readable brand, bounded nav scrolling or compact footer alignment is missing.");
   }
   pass("ZENO 2.2.3 sidebar alignment, header identity, full navigation scroll and centered collapsed controls are covered.");
