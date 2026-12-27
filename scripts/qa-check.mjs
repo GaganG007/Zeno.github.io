@@ -383,7 +383,7 @@ try {
       orbitalV2Js.includes("ORBITAL OS v2.0") ||
       !html.includes('ZENO-V2.2.6-SIDEBAR-LOGO-HOVER-FIX') ||
       !html.includes('orbital-v2.css?v=2.2.9') ||
-      !sw.includes("zeno-app-shell-v42-sidebar-logo-hover-fix")) {
+      !sw.includes("zeno-app-shell-v43-clean-collapsed-planet")) {
     fail("Sidebar icon/text alignment, readable brand, bounded nav scrolling or compact footer alignment is missing.");
   }
   pass("ZENO 2.2.3 sidebar alignment, header identity, full navigation scroll and centered collapsed controls are covered.");
@@ -402,7 +402,7 @@ try {
       !orbitalV2Css.includes('width 300ms cubic-bezier(.2,0,0,1)') ||
       !orbitalV2Css.includes('z-index:9999!important') ||
       !orbitalV2Css.includes('pointer-events:auto') && !orbitalV2Css.includes('cursor:pointer!important') ||
-      !sw.includes('zeno-app-shell-v42-sidebar-logo-hover-fix')) {
+      !sw.includes('zeno-app-shell-v43-clean-collapsed-planet')) {
     fail("Collapsed planet-to-bare-toggle crossfade, transparent icon surface or Open sidebar tooltip is missing.");
   }
   pass("Collapsed planet and bare sidebar-toggle crossfade, transparent hit area and floating tooltip are covered.");
@@ -418,11 +418,6 @@ try {
   }
   pass("ZENO 2.2.6 shared logo-toggle hit target and hover-visible PanelLeftOpen icon are covered.");
 
-} catch (error) {
-  console.error(error);
-  process.exitCode = 1;
-}
-
   if (!orbitalV2Js.includes("planet.className = 'v2-brand-planet'") ||
       !orbitalV2Js.includes("brandSub.hidden = true") ||
       !orbitalV2Css.includes("#app.collapsed .sidebar .brand-mark:hover") ||
@@ -435,3 +430,9 @@ try {
     fail("Clean centered collapsed planet, removed ORBITAL subtitle, no-square hover surface or preserved SVG toggle is missing.");
   }
   pass("ZENO 2.2.7 clean collapsed planet centering and subtitle removal are covered.");
+
+
+} catch (error) {
+  console.error(error);
+  process.exitCode = 1;
+}
