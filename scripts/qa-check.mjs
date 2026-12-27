@@ -380,8 +380,8 @@ try {
       !orbitalV2Css.includes("flex:0 0 20px!important") ||
       !orbitalV2Css.includes("display:none!important;width:0!important") ||
       !orbitalV2Css.includes("gap:12px!important;padding:12px 0 2px!important") ||
-      orbitalV2Js.includes("ORBITAL OS v2.0") ||
-      !html.includes('ZENO-V2.2.6-SIDEBAR-LOGO-HOVER-FIX') ||
+      orbitalV2Js.includes("brandSub.textContent = 'ORBITAL OS v2.0'") ||
+      !html.includes('ZENO-V2.2.7-CLEAN-COLLAPSED-PLANET') ||
       !html.includes('orbital-v2.css?v=2.2.9') ||
       !sw.includes("zeno-app-shell-v43-clean-collapsed-planet")) {
     fail("Sidebar icon/text alignment, readable brand, bounded nav scrolling or compact footer alignment is missing.");
