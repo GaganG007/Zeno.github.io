@@ -2312,3 +2312,87 @@ body.zeno-orbital #app.collapsed .sidebar .v2-settings-btn{
 @media(max-width:760px){
   body.zeno-orbital #app .sidebar-nav-scroll{display:contents!important;overflow:visible!important}
 }
+
+
+/* ZENO 2.2.4 — bare collapsed planet / sidebar-toggle crossfade. */
+body.zeno-orbital #app.collapsed .sidebar .brand-mark{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 44px!important;
+  width:44px!important;height:44px!important;
+  margin:0 auto!important;padding:0!important;
+  overflow:visible!important;
+  isolation:isolate;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark img.v2-brand-planet{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:44px!important;height:44px!important;
+  margin:0!important;object-fit:contain!important;
+  opacity:1!important;transform:scale(1)!important;
+  pointer-events:none!important;
+  transition:opacity 160ms ease,transform 180ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark .collapse-btn{
+  position:absolute!important;inset:0!important;
+  display:grid!important;place-items:center!important;
+  width:44px!important;height:44px!important;min-width:44px!important;
+  margin:0!important;padding:0!important;
+  opacity:0!important;transform:scale(.85)!important;
+  pointer-events:none!important;
+  color:#e8fdff!important;
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;border-radius:0!important;
+  outline:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  filter:none!important;
+  transition:opacity 160ms ease,transform 180ms cubic-bezier(.22,1,.36,1)!important;
+  cursor:pointer!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark .collapse-btn:hover,
+body.zeno-orbital #app.collapsed .sidebar .brand-mark .collapse-btn:focus-visible{
+  color:#aafaff!important;
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important;outline:0!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark .collapse-btn svg{
+  display:block!important;width:22px!important;height:22px!important;
+  transform:none!important;
+  filter:drop-shadow(0 0 5px rgba(91,224,229,.35));
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:hover img.v2-brand-planet,
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:focus-within img.v2-brand-planet{
+  opacity:0!important;transform:scale(.85)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:hover .collapse-btn,
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:focus-within .collapse-btn{
+  opacity:1!important;transform:scale(1)!important;pointer-events:auto!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark::after{
+  content:attr(data-tooltip);
+  position:absolute!important;left:calc(100% + 10px)!important;top:50%!important;
+  z-index:50!important;
+  padding:7px 11px!important;
+  border:1px solid rgba(133,211,224,.2)!important;
+  border-radius:999px!important;
+  color:#e8fbff!important;
+  background:rgba(10,22,34,.94)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.24)!important;
+  backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+  font:500 11px/1.2 Inter,system-ui,sans-serif!important;
+  letter-spacing:.01em!important;white-space:nowrap!important;
+  opacity:0!important;pointer-events:none!important;
+  transform:translate3d(-3px,-50%,0)!important;
+  transition:opacity 140ms ease,transform 160ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:hover::after,
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:focus-within::after{
+  opacity:1!important;transform:translate3d(0,-50%,0)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.zeno-orbital #app.collapsed .sidebar .brand-mark img.v2-brand-planet,
+  body.zeno-orbital #app.collapsed .sidebar .brand-mark .collapse-btn,
+  body.zeno-orbital #app.collapsed .sidebar .brand-mark::after{
+    transition:none!important;
+  }
+}
