@@ -369,6 +369,24 @@ try {
   }
   pass("Fluid sidebar morph, tactile planet toggle, fixed icon rail and animated profile stack are covered.");
 
+  if (!html.includes('class="sidebar-nav-scroll"') ||
+      !orbitalV2Css.includes(".sidebar-nav-scroll{") ||
+      !orbitalV2Css.includes("overflow-y:auto!important") ||
+      !orbitalV2Css.includes("min-height:0!important") ||
+      !orbitalV2Css.includes("gap:4px!important") ||
+      !orbitalV2Css.includes("gap:12px!important") ||
+      !orbitalV2Css.includes("position:static!important") ||
+      !orbitalV2Css.includes("flex:0 0 20px!important") ||
+      !orbitalV2Css.includes("display:none!important;width:0!important") ||
+      !orbitalV2Css.includes("gap:12px!important;padding:12px 0 2px!important") ||
+      !ov2.includes("ORBITAL OS v2.0") ||
+      !html.includes('ZENO-V2.2.3-SIDEBAR-ALIGNMENT-FIX') ||
+      !html.includes('orbital-v2.css?v=2.2.5') ||
+      !sw.includes("zeno-app-shell-v39-sidebar-alignment-fix")) {
+    fail("Sidebar icon/text alignment, readable brand, bounded nav scrolling or compact footer alignment is missing.");
+  }
+  pass("ZENO 2.2.3 sidebar alignment, header identity, full navigation scroll and centered collapsed controls are covered.");
+
 } catch (error) {
   console.error(error);
   process.exitCode = 1;
