@@ -45,11 +45,11 @@ try {
 
   if (!String(manifest.version || "").includes("orbital-home-dashboard")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v37-dark-only-animated-sidebar")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v38-fluid-sidebar-morph")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js?v=1.5.9"')) fail("Experience layer script not linked.");
-  if (!html.includes('src="js/app.js?v=1.6.1"') ||
+  if (!html.includes('src="js/app.js?v=1.6.2"') ||
       !appJs.includes("window.ZENO_APP_SCRIPT_STARTED=true;") ||
       !appJs.includes("window.ZENO_APP_WIRED=true;") ||
       !appJs.includes("window.ZENO_APP_BOOT_PHASE='wiring';")) {
@@ -168,7 +168,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V2.2.1-DARK-ONLY-ANIMATED-SIDEBAR"')) fail("App build tag does not match the cockpit-restored release.");
+  if (!html.includes('content="ZENO-V2.2.2-FLUID-SIDEBAR-MORPH"')) fail("App build tag does not match the cockpit-restored release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -354,6 +354,20 @@ try {
     fail("Dark-only mode or animated, accessible collapsible sidebar is missing.");
   }
   pass("Dark-only theme lock and spring-animated collapsible sidebar are covered.");
+
+  if (!orbitalV2Css.includes("width 380ms cubic-bezier(.22,1,.36,1)") ||
+      !orbitalV2Css.includes("#app.collapsed .sidebar{") ||
+      !orbitalV2Css.includes("width:72px!important") ||
+      !orbitalV2Css.includes("opacity 120ms ease,transform 160ms ease") ||
+      !orbitalV2Css.includes("transition-delay:300ms") ||
+      !orbitalV2Css.includes("width:44px!important;height:44px!important") ||
+      !orbitalV2Css.includes("flex-direction:column-reverse!important") ||
+      !orbitalV2Css.includes("v2-sidebar-planet-pulse") ||
+      !orbitalV2Css.includes("prefers-reduced-motion:reduce") ||
+      !appJs.includes("v2-sidebar-planet-pulse")) {
+    fail("Fluid sidebar morph, staggered captions, fixed icon rail, footer stack or reduced-motion support is missing.");
+  }
+  pass("Fluid sidebar morph, tactile planet toggle, fixed icon rail and animated profile stack are covered.");
 
 } catch (error) {
   console.error(error);
