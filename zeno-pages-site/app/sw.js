@@ -1,10 +1,10 @@
 /* ZENO PWA service worker — bump CACHE_NAME for every published app release. */
-const CACHE_NAME = 'zeno-app-shell-v36-orbital-v2-2-2-final';
+const CACHE_NAME = 'zeno-app-shell-v37-dark-only-animated-sidebar';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './css/app.css', './css/zeno-v2.css', './css/prototype.css', './css/ember-theme.css', './css/polish-1.4.1.css',
-  './js/db.js', './js/task-schedule.js', './js/install-gate.js', './js/install-gate.js?v=1.5.7', './js/app.js?v=1.6.1', './js/app-experience.js?v=1.5.8', './js/project-workspace-v12-loader.js?v=1.5.8', './js/project-workspace-v12.js.gz', './js/orbital-experience.js?v=1.5.9', './js/orbital-layout.js', './js/orbital-layout.js?v=2.0.1', './js/orbital-v2.js?v=2.2.0',
-  './css/project-workspace-v12.css.gz', './css/orbital-theme.css', './css/orbital-layout.css', './css/orbital-home.css?v=2.0.1', './css/orbital-v2.css?v=2.2.2',
+  './js/db.js', './js/task-schedule.js', './js/install-gate.js', './js/install-gate.js?v=1.5.7', './js/app.js?v=1.6.1', './js/app-experience.js?v=1.5.9', './js/project-workspace-v12-loader.js?v=1.5.8', './js/project-workspace-v12.js.gz', './js/orbital-experience.js?v=1.5.9', './js/orbital-layout.js', './js/orbital-layout.js?v=2.0.1', './js/orbital-v2.js?v=2.2.0',
+  './css/project-workspace-v12.css.gz', './css/orbital-theme.css', './css/orbital-layout.css', './css/orbital-home.css?v=2.0.1', './css/orbital-v2.css?v=2.2.3',
   './assets/icons/zeno-desktop-180-v1-1-3.png',
   './assets/icons/zeno-desktop-192-v1-1-3.png',
   './assets/icons/zeno-desktop-512-v1-1-3.png',

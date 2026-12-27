@@ -24,14 +24,10 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = dark ? '#111714' : '#EFECE6';
   }
-  var savedTheme = safeStorageGet('zeno.theme', 'light');
-  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
-  var themeButton = document.getElementById('themeToggle');
-  if (themeButton) themeButton.addEventListener('click', function () {
-    var next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-    safeStorageSet('zeno.theme', next);
-    applyTheme(next);
-  });
+  // ZENO is temporarily dark-only. Keep the saved preference aligned with
+  // the active theme so a stale light-mode setting cannot flash on startup.
+  applyTheme('dark');
+  safeStorageSet('zeno.theme', 'dark');
 
   /* Rounded, accessible select popovers. Native select values remain canonical. */
   var enhancedSelects = new WeakSet();
