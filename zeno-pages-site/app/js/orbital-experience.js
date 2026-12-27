@@ -20,7 +20,7 @@
   document.title = 'ZENO ORBITAL — Personal operating system';
 
   var brand = document.querySelector('.brand-copy .brand-sub');
-  if (brand) brand.textContent = 'ORBITAL / PERSONAL OPERATING SYSTEM';
+  if (brand) brand.textContent = 'ORBITAL OS v2.0';
   var primaryLabel = document.querySelector('.nav > .nav-label');
   if (primaryLabel) primaryLabel.textContent = 'MISSION SYSTEMS';
   var secondaryLabel = document.querySelector('.nav-label-secondary');
