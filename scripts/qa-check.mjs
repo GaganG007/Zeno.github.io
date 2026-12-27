@@ -45,7 +45,7 @@ try {
 
   if (!String(manifest.version || "").includes("orbital-home-dashboard")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v39-sidebar-alignment-fix")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v40-bare-planet-toggle")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js?v=1.5.9"')) fail("Experience layer script not linked.");
@@ -168,7 +168,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V2.2.3-SIDEBAR-ALIGNMENT-FIX"')) fail("App build tag does not match the sidebar alignment release.");
+  if (!html.includes('content="ZENO-V2.2.4-BARE-PLANET-TOGGLE"')) fail("App build tag does not match the sidebar alignment release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -382,11 +382,25 @@ try {
       !orbitalV2Css.includes("gap:12px!important;padding:12px 0 2px!important") ||
       !orbitalV2Js.includes("ORBITAL OS v2.0") ||
       !html.includes('ZENO-V2.2.3-SIDEBAR-ALIGNMENT-FIX') ||
-      !html.includes('orbital-v2.css?v=2.2.5') ||
+      !html.includes('orbital-v2.css?v=2.2.6') ||
       !sw.includes("zeno-app-shell-v39-sidebar-alignment-fix")) {
     fail("Sidebar icon/text alignment, readable brand, bounded nav scrolling or compact footer alignment is missing.");
   }
   pass("ZENO 2.2.3 sidebar alignment, header identity, full navigation scroll and centered collapsed controls are covered.");
+
+  if (!html.includes('data-tooltip="Open sidebar"') ||
+      !html.includes('class="collapse-btn" id="collapseBtn"') ||
+      !html.includes('path d="m8 5 7 7-7 7"') ||
+      !orbitalV2Css.includes('opacity:1!important;transform:scale(1)!important') ||
+      !orbitalV2Css.includes('opacity:0!important;transform:scale(.85)!important') ||
+      !orbitalV2Css.includes('transition:opacity 160ms ease,transform 180ms cubic-bezier(.22,1,.36,1)!important') ||
+      !orbitalV2Css.includes('background:transparent!important;background-color:transparent!important') ||
+      !orbitalV2Css.includes('backdrop-filter:none!important;-webkit-backdrop-filter:none!important') ||
+      !orbitalV2Css.includes('content:attr(data-tooltip)') ||
+      !sw.includes('zeno-app-shell-v40-bare-planet-toggle')) {
+    fail("Collapsed planet-to-bare-toggle crossfade, transparent icon surface or Open sidebar tooltip is missing.");
+  }
+  pass("Collapsed planet and bare sidebar-toggle crossfade, transparent hit area and floating tooltip are covered.");
 
 } catch (error) {
   console.error(error);
