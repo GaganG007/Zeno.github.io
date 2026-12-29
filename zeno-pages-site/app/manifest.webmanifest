@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ZENO ORBITAL — Personal operating system",
+  "name": "ZENO — Personal productivity workspace",
   "short_name": "ZENO",
-  "description": "A focused personal operating system with a realistic space exploration design identity.",
+  "description": "A focused personal workspace for projects, tasks, planning and focus.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -33,5 +33,5 @@
       "purpose": "maskable"
     }
   ],
-  "version": "2.2.8-orbital-home-dashboard-update-prompt-restored"
+  "version": "2.3.0-pre-orbital-interface-theme-restored"
 }
