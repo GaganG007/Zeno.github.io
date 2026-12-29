@@ -171,7 +171,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V2.2.8-IN-APP-UPDATE-RESTORE"')) fail("App build tag does not match the sidebar alignment release.");
+  if (!html.includes('content="ZENO-V2.3.0-PRE-ORBITAL-INTERFACE-THEME-RESTORE"')) fail("App build tag does not match the sidebar alignment release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
