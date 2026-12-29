@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07101D">
-<meta name="zeno-build" content="ZENO-V2.2.8-IN-APP-UPDATE-RESTORE">
+<meta name="zeno-build" content="ZENO-V2.3.0-PRE-ORBITAL-INTERFACE-THEME-RESTORE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/zeno-desktop-192-v1-1-3.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icons/zeno-desktop-180-v1-1-3.png" sizes="180x180">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ZENO ORBITAL — Personal operating system</title>
+<title>ZENO — Personal productivity workspace</title>
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/zeno-v2.css">
 <link rel="stylesheet" href="css/prototype.css">
@@ -18,8 +18,7 @@
 <link rel="stylesheet" href="css/polish-1.4.1.css">
 <link rel="stylesheet" href="css/orbital-theme.css" data-orbital-theme>
 <link rel="stylesheet" href="css/orbital-layout.css">
-<link rel="stylesheet" href="css/orbital-home.css?v=2.0.1">
-<link rel="stylesheet" href="css/orbital-v2.css?v=2.2.10">
+<link rel="stylesheet" href="css/sidebar-motion.css?v=2.3.0">
 
 </head>
 <body class="zeno-ember zeno-orbital" data-view="home">
@@ -41,13 +40,12 @@
 <div class="app" id="app" hidden>
 <aside class="sidebar">
   <div class="brand">
-    <button class="brand-mark sidebar-logo-toggle collapse-btn" id="collapseBtn" type="button" data-tooltip="Open sidebar" title="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true">
-      <img src="assets/images/orbital-brand-planet.webp" class="v2-brand-planet" alt="" aria-hidden="true">
-      <svg class="sidebar-logo-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 7 7-7 7"/><path d="M19 5v14"/></svg>
-    </button>
+    <div class="brand-mark" aria-label="ZENO logo"><img src="assets/icons/zeno-desktop-192-v1-1-3.png" alt="Zeno"></div>
     <div class="brand-copy"><div class="brand-name">ZENO</div><div class="brand-sub">PRODUCTIVITY, SHARPENED</div></div>
+    <button class="collapse-btn" id="collapseBtn" type="button" title="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m15 9-3 3 3 3"/></svg>
+    </button>
   </div>
-  <div class="sidebar-nav-scroll">
   <div class="nav-label">WORKSPACE</div>
   <nav class="nav" aria-label="Main navigation">
     <button class="nav-btn active" data-view="home" title="Home"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></span><span class="nav-text">Home</span></button>
@@ -62,10 +60,13 @@
     <button class="nav-btn" data-view="activity" title="Activity"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1.5"/><circle cx="16" cy="12" r="1.5"/><circle cx="10" cy="19" r="1.5"/></svg></span><span class="nav-text">Activity</span></button>
     <button class="nav-btn" data-view="review" title="Weekly review"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16"/><path d="m7 15 3-4 3 2 5-7"/><path d="m15 6 3 0 0 3"/></svg></span><span class="nav-text">Weekly review</span></button>
   </nav>
-  </div>
 </aside>
 <main class="main">
 <header class="topbar"><div class="crumb">ZENO <span style="color:#555">/</span> <strong id="crumb">Home</strong></div><div class="top-actions"><div class="top-date" id="topDate"></div><button class="btn small install-app-cta" id="installAppButton" type="button" hidden>Install Zeno</button><button class="ghost-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">Dark mode</button><button class="ghost-btn command-launch" id="commandBtn" aria-label="Open ZENO command centre">⌘ <span>Command centre</span></button><a class="ghost-btn app-site-link" id="marketingSiteLink" href="../index.html">ZENO website ↗</a><button class="btn small" id="backupBtn">↓ Export backup</button><button class="btn small" id="restoreBtn" type="button">Restore backup</button><input id="restoreInput" type="file" accept="application/json,.json" class="hidden"></div></header>
+<div class="zeno-update-notice" id="zenoUpdateNotice" role="status" aria-live="polite" hidden>
+  <div class="zeno-update-copy"><strong>A ZENO update is ready</strong><span>Install the latest improvements. Your saved workspace stays on this device.</span></div>
+  <div class="zeno-update-actions"><button class="btn small primary" id="zenoUpdateNow" type="button">Update now</button><button class="ghost-btn" id="zenoUpdateLater" type="button">Later</button></div>
+</div>
 <div class="install-app-help" id="installAppHelp" role="region" aria-label="Install Zeno" hidden>
   <div class="install-app-help-copy">
     <strong>Install Zeno as a desktop app</strong>
@@ -306,7 +307,6 @@
 <script src="js/app-experience.js?v=1.5.9"></script>
 <script src="js/project-workspace-v12-loader.js?v=1.5.8"></script>
 <script src="js/orbital-experience.js?v=1.5.9"></script>
-<script src="js/orbital-layout.js?v=2.0.1"></script>
-<script src="js/orbital-v2.js?v=2.2.2"></script>
+<script src="js/orbital-layout.js?v=1.5.5"></script>
 </body>
 </html>
