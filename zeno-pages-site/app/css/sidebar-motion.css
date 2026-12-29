@@ -1,0 +1,772 @@
+/* ZENO 2.2.1 — dark-only theme and spring-animated collapsible sidebar.
+   Sidebar transitions are layout-only; navigation and local data remain unchanged. */
+body.zeno-orbital #app .sidebar{
+  transition:
+    width .48s cubic-bezier(.22,1,.36,1),
+    min-width .48s cubic-bezier(.22,1,.36,1),
+    max-width .48s cubic-bezier(.22,1,.36,1),
+    flex-basis .48s cubic-bezier(.22,1,.36,1),
+    padding .38s cubic-bezier(.22,1,.36,1),
+    border-radius .38s ease,
+    box-shadow .38s ease;
+  will-change:width,flex-basis;
+}
+body.zeno-orbital #app .brand{
+  position:relative;
+  min-height:48px;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  padding:4px 2px 14px!important;
+  text-align:left!important;
+}
+body.zeno-orbital #app .brand-mark{
+  flex:0 0 42px!important;
+  width:42px!important;
+  height:42px!important;
+  margin:0!important;
+  overflow:hidden!important;
+}
+body.zeno-orbital #app .brand-mark img,
+body.zeno-orbital #app .brand-mark svg{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
+body.zeno-orbital #app .brand-copy{
+  min-width:0;
+  flex:1 1 auto;
+  align-items:flex-start!important;
+  opacity:1;
+  transform:translateX(0);
+  transition:opacity .2s ease,transform .42s cubic-bezier(.22,1,.36,1);
+}
+body.zeno-orbital #app .brand-name{font-size:19px!important;letter-spacing:.13em!important}
+body.zeno-orbital #app .brand-sub{font-size:6.5px!important;white-space:nowrap}
+body.zeno-orbital #app .orbital-version-pill{display:none!important}
+body.zeno-orbital #app .collapse-btn{
+  display:grid!important;
+  place-items:center;
+  flex:0 0 32px;
+  width:32px!important;
+  height:32px!important;
+  min-width:32px;
+  margin-left:auto;
+  padding:0!important;
+  border:1px solid rgba(255,255,255,.11)!important;
+  border-radius:10px!important;
+  color:rgba(222,239,248,.78)!important;
+  background:rgba(255,255,255,.045)!important;
+  cursor:pointer;
+  transition:background .22s ease,border-color .22s ease,transform .48s cubic-bezier(.22,1,.36,1),color .22s ease!important;
+}
+body.zeno-orbital #app .collapse-btn:hover{
+  color:#fff!important;
+  border-color:rgba(91,224,229,.4)!important;
+  background:rgba(91,224,229,.1)!important;
+}
+body.zeno-orbital #app .collapse-btn svg{
+  width:18px;height:18px;
+  transition:transform .48s cubic-bezier(.22,1,.36,1);
+}
+body.zeno-orbital #app .nav-label,
+body.zeno-orbital #app .nav-divider{
+  max-height:28px;
+  opacity:1;
+  overflow:hidden;
+  transition:max-height .34s ease,opacity .2s ease,margin .34s ease,padding .34s ease;
+}
+body.zeno-orbital #app .nav-btn .nav-text,
+body.zeno-orbital #app .nav-btn .nav-count,
+body.zeno-orbital #app .orbital-profile-copy{
+  max-width:150px;
+  opacity:1;
+  transform:translateX(0);
+  overflow:hidden;
+  white-space:nowrap;
+  transition:max-width .42s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .42s cubic-bezier(.22,1,.36,1);
+}
+body.zeno-orbital #app .nav-btn .nav-ico{
+  flex:0 0 22px;
+  transition:transform .42s cubic-bezier(.22,1,.36,1),color .2s ease;
+}
+body.zeno-orbital #app .orbital-profile-dock{
+  min-width:0;
+  overflow:hidden;
+  transition:justify-content .3s ease,padding .3s ease;
+}
+
+/* Compact rail: retain every navigation icon and the collapse control. */
+body.zeno-orbital #app.collapsed .sidebar{
+  padding:14px 8px!important;
+}
+body.zeno-orbital #app.collapsed .brand{
+  justify-content:center!important;
+  gap:0!important;
+  padding:4px 0 14px!important;
+}
+body.zeno-orbital #app.collapsed .brand-mark{
+  flex-basis:38px!important;
+  width:38px!important;
+  height:38px!important;
+}
+body.zeno-orbital #app.collapsed .brand-copy{
+  max-width:0!important;
+  opacity:0!important;
+  transform:translateX(-8px);
+  pointer-events:none;
+}
+body.zeno-orbital #app.collapsed .collapse-btn{
+  position:absolute;
+  right:0;
+  top:7px;
+  width:26px!important;
+  min-width:26px;
+  height:26px!important;
+  opacity:.82;
+}
+body.zeno-orbital #app.collapsed .collapse-btn svg{
+  transform:rotate(180deg);
+}
+body.zeno-orbital #app.collapsed .nav-label,
+body.zeno-orbital #app.collapsed .nav-divider{
+  max-height:0!important;
+  margin:0!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  opacity:0!important;
+  border:0!important;
+}
+body.zeno-orbital #app.collapsed .nav-btn{
+  justify-content:center!important;
+  gap:0!important;
+  padding:9px 5px!important;
+}
+body.zeno-orbital #app.collapsed .nav-btn .nav-text,
+body.zeno-orbital #app.collapsed .nav-btn .nav-count,
+body.zeno-orbital #app.collapsed .orbital-profile-copy{
+  max-width:0!important;
+  opacity:0!important;
+  transform:translateX(-7px);
+  margin:0!important;
+  padding:0!important;
+}
+body.zeno-orbital #app.collapsed .nav-btn .nav-ico{
+  transform:scale(1.06);
+}
+body.zeno-orbital #app.collapsed .orbital-profile-dock{
+  justify-content:center!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+body.zeno-orbital #app.collapsed .orbital-profile-mark{
+  margin:0 auto!important;
+}
+@media(max-width:760px){
+  body.zeno-orbital #app .collapse-btn{display:none!important}
+  body.zeno-orbital #app .sidebar{transition:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.zeno-orbital #app .sidebar,
+  body.zeno-orbital #app .brand-copy,
+  body.zeno-orbital #app .collapse-btn,
+  body.zeno-orbital #app .collapse-btn svg,
+  body.zeno-orbital #app .nav-label,
+  body.zeno-orbital #app .nav-divider,
+  body.zeno-orbital #app .nav-btn .nav-text,
+  body.zeno-orbital #app .nav-btn .nav-count,
+  body.zeno-orbital #app .orbital-profile-copy{transition:none!important;will-change:auto!important}
+}
+
+
+/* ZENO 2.2.2 — fluid sidebar morph: width, text choreography, icon rail and footer. */
+body.zeno-orbital #app{overflow-x:clip!important}
+body.zeno-orbital #app .sidebar{
+  box-sizing:border-box!important;
+  width:240px!important;min-width:240px!important;max-width:240px!important;
+  flex:0 0 240px!important;
+  overflow:hidden!important;
+  will-change:width;
+  transition:width 380ms cubic-bezier(.22,1,.36,1),
+    min-width 380ms cubic-bezier(.22,1,.36,1),
+    max-width 380ms cubic-bezier(.22,1,.36,1),
+    flex-basis 380ms cubic-bezier(.22,1,.36,1),
+    padding 380ms cubic-bezier(.22,1,.36,1),
+    border-radius 380ms cubic-bezier(.22,1,.36,1),
+    box-shadow 380ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app .main{flex:1 1 0!important;min-width:0!important;width:0!important;max-width:none!important;overflow-x:clip}
+body.zeno-orbital #app .sidebar .brand,
+body.zeno-orbital #app .sidebar .nav-btn,
+body.zeno-orbital #app .sidebar .orbital-profile-dock{white-space:nowrap}
+body.zeno-orbital #app .sidebar .brand-copy,
+body.zeno-orbital #app .sidebar .orbital-version-pill,
+body.zeno-orbital #app .sidebar .nav-label,
+body.zeno-orbital #app .sidebar .nav-divider,
+body.zeno-orbital #app .sidebar .nav-text,
+body.zeno-orbital #app .sidebar .nav-count,
+body.zeno-orbital #app .sidebar .orbital-profile-copy{
+  overflow:hidden!important;white-space:nowrap!important;
+  opacity:1;transform:translateX(0);
+  transition:opacity 220ms ease 100ms,
+    transform 280ms cubic-bezier(.22,1,.36,1) 100ms,
+    max-width 280ms cubic-bezier(.22,1,.36,1) 100ms;
+}
+body.zeno-orbital #app .sidebar .nav-btn{position:relative!important;min-width:0!important;white-space:nowrap!important}
+body.zeno-orbital #app .sidebar .nav-btn .nav-ico{
+  position:absolute!important;left:8px!important;top:50%!important;
+  width:24px!important;height:24px!important;flex:0 0 24px!important;
+  display:grid!important;place-items:center!important;
+  transform:translateY(-50%)!important;
+  margin:0!important;
+}
+body.zeno-orbital #app .sidebar .nav-btn .nav-ico svg{width:24px!important;height:24px!important}
+body.zeno-orbital #app .sidebar .nav-btn .nav-text{display:block!important;max-width:155px}
+body.zeno-orbital #app .sidebar .nav-label,
+body.zeno-orbital #app .sidebar .nav-divider{display:block!important}
+body.zeno-orbital #app .sidebar .orbital-version-pill{display:inline-flex!important;max-width:180px}
+body.zeno-orbital #app .sidebar .brand{
+  position:relative!important;min-height:62px!important;
+  flex-direction:row!important;justify-content:flex-start!important;
+  align-items:center!important;gap:12px!important;
+  padding:7px 4px 14px!important;text-align:left!important;
+}
+body.zeno-orbital #app .sidebar .brand-mark{
+  position:relative!important;flex:0 0 44px!important;
+  width:44px!important;height:44px!important;margin:0!important;
+  display:grid!important;place-items:center!important;overflow:visible!important;
+}
+body.zeno-orbital #app .sidebar .brand-mark img.v2-brand-planet{
+  width:44px!important;height:44px!important;object-fit:contain!important;
+  opacity:1;transform:scale(1) rotate(0deg);
+  transition:opacity 180ms ease,transform 320ms cubic-bezier(.22,1,.36,1),filter 220ms ease!important;
+}
+body.zeno-orbital #app .sidebar .brand-copy{min-width:0;flex:1 1 auto;align-items:flex-start!important}
+body.zeno-orbital #app .sidebar .collapse-btn{
+  position:absolute!important;left:0!important;top:7px!important;right:auto!important;
+  z-index:4!important;width:44px!important;height:44px!important;min-width:44px!important;
+  margin:0!important;padding:0!important;display:grid!important;place-items:center!important;
+  opacity:0;transform:scale(.92);
+  border:1px solid rgba(151,226,236,.18)!important;border-radius:14px!important;
+  color:#dffcff!important;background:rgba(17,35,49,.46)!important;
+  backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.1)!important;
+  transition:opacity 160ms ease,transform 220ms cubic-bezier(.22,1,.36,1),background 180ms ease!important;
+}
+body.zeno-orbital #app .sidebar .collapse-btn svg{width:21px!important;height:21px!important;transition:transform 220ms cubic-bezier(.22,1,.36,1)}
+body.zeno-orbital #app .sidebar .brand:hover .collapse-btn,
+body.zeno-orbital #app .sidebar .brand:focus-within .collapse-btn{opacity:1;transform:scale(1)}
+body.zeno-orbital #app .sidebar .brand:hover .brand-mark img.v2-brand-planet,
+body.zeno-orbital #app .sidebar .brand:focus-within .brand-mark img.v2-brand-planet{opacity:.12;transform:scale(.92) rotate(-8deg);filter:drop-shadow(0 0 8px rgba(91,224,229,.25))!important}
+body.zeno-orbital #app .sidebar .collapse-btn:hover{background:rgba(45,105,119,.62)!important;border-color:rgba(111,231,237,.46)!important}
+body.zeno-orbital #app .sidebar .collapse-btn:active{transform:scale(.94)!important}
+body.zeno-orbital #app .sidebar .v2-nav-indicator{
+  left:8px!important;right:auto!important;width:calc(100% - 16px)!important;
+  border-radius:14px!important;
+  transition:transform 380ms cubic-bezier(.22,1,.36,1),width 380ms cubic-bezier(.22,1,.36,1),left 380ms cubic-bezier(.22,1,.36,1),height 260ms ease,border-radius 320ms ease,opacity 160ms ease!important;
+}
+body.zeno-orbital #app .sidebar .nav-btn.active::after{opacity:1;transition:opacity 100ms ease}
+body.zeno-orbital #app .sidebar .orbital-profile-dock{
+  min-width:0!important;overflow:hidden!important;
+  transition:gap 320ms cubic-bezier(.22,1,.36,1),padding 320ms cubic-bezier(.22,1,.36,1),flex-direction 0s!important;
+}
+body.zeno-orbital #app .sidebar .v2-profile-left{min-width:0;overflow:hidden;transition:transform 320ms cubic-bezier(.22,1,.36,1)}
+body.zeno-orbital #app .sidebar .orbital-profile-mark,
+body.zeno-orbital #app .sidebar .v2-settings-btn{transition:width 320ms cubic-bezier(.22,1,.36,1),height 320ms cubic-bezier(.22,1,.36,1),transform 320ms cubic-bezier(.22,1,.36,1),opacity 180ms ease,border-radius 320ms ease!important}
+
+/* Collapse: labels disappear immediately, before the rail completes its width morph. */
+body.zeno-orbital #app.collapsed .sidebar{
+  width:72px!important;min-width:72px!important;max-width:72px!important;flex:0 0 72px!important;
+  padding:14px 8px!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand{
+  min-height:58px!important;justify-content:center!important;gap:0!important;
+  padding:5px 0 12px!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark{flex-basis:44px!important;width:44px!important;height:44px!important}
+body.zeno-orbital #app.collapsed .sidebar .brand-copy,
+body.zeno-orbital #app.collapsed .sidebar .orbital-version-pill,
+body.zeno-orbital #app.collapsed .sidebar .nav-label,
+body.zeno-orbital #app.collapsed .sidebar .nav-divider,
+body.zeno-orbital #app.collapsed .sidebar .nav-text,
+body.zeno-orbital #app.collapsed .sidebar .nav-count,
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-copy{
+  max-width:0!important;opacity:0!important;transform:translateX(-8px)!important;
+  transition:opacity 120ms ease,transform 160ms ease,max-width 160ms ease!important;
+  transition-delay:0ms!important;pointer-events:none!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .nav-label,
+body.zeno-orbital #app.collapsed .sidebar .nav-divider{
+  max-height:0!important;margin:0!important;padding-top:0!important;padding-bottom:0!important;border:0!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn{
+  width:100%!important;min-height:48px!important;height:48px!important;
+  margin:2px 0!important;padding:0!important;justify-content:flex-start!important;
+  border-radius:14px!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn .nav-ico{left:8px!important}
+body.zeno-orbital #app.collapsed .sidebar .v2-nav-indicator{
+  left:50%!important;width:44px!important;height:44px!important;
+  margin-left:-22px!important;border-radius:15px!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn.active::after{opacity:0!important}
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-dock{
+  flex-direction:column-reverse!important;justify-content:center!important;align-items:center!important;
+  gap:8px!important;padding:12px 0 2px!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .v2-profile-left{
+  justify-content:center!important;transform:scale(.96);overflow:visible!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-mark{
+  width:40px!important;height:40px!important;margin:0!important;border-radius:50%!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .v2-settings-btn{
+  width:36px!important;height:36px!important;min-width:36px!important;
+  transform:scale(.96);border-radius:12px!important;
+}
+
+/* Ripple the navigation captions in after the rail has started opening. */
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-btn:nth-of-type(1) .nav-text{transition-delay:100ms}
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-btn:nth-of-type(2) .nav-text{transition-delay:125ms}
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-btn:nth-of-type(3) .nav-text{transition-delay:150ms}
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-btn:nth-of-type(4) .nav-text{transition-delay:175ms}
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-btn:nth-of-type(5) .nav-text{transition-delay:200ms}
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-btn:nth-of-type(6) .nav-text{transition-delay:225ms}
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-btn:nth-of-type(7) .nav-text{transition-delay:250ms}
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-btn:nth-of-type(8) .nav-text{transition-delay:275ms}
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-btn:nth-of-type(9) .nav-text{transition-delay:300ms}
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-label,
+body.zeno-orbital #app:not(.collapsed) .sidebar .nav-divider,
+body.zeno-orbital #app:not(.collapsed) .sidebar .brand-copy,
+body.zeno-orbital #app:not(.collapsed) .sidebar .orbital-version-pill,
+body.zeno-orbital #app:not(.collapsed) .sidebar .orbital-profile-copy{transition-delay:100ms}
+
+/* A small elastic planet pulse on each collapse/expand click. */
+@keyframes v2-sidebar-planet-pulse{
+  0%{transform:rotate(15deg) scale(.92)}
+  58%{transform:rotate(-3deg) scale(1.035)}
+  100%{transform:rotate(0deg) scale(1)}
+}
+body.zeno-orbital #app .sidebar .brand-mark.v2-sidebar-planet-pulse img.v2-brand-planet{
+  animation:v2-sidebar-planet-pulse 420ms cubic-bezier(.22,1,.36,1) both!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark.v2-sidebar-planet-pulse img.v2-brand-planet{
+  animation:v2-sidebar-planet-pulse 420ms cubic-bezier(.22,1,.36,1) both!important;
+}
+@media(max-width:760px){
+  body.zeno-orbital #app .sidebar{will-change:auto;transition:none!important}
+  body.zeno-orbital #app .sidebar .collapse-btn{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.zeno-orbital #app .sidebar,
+  body.zeno-orbital #app .sidebar *,
+  body.zeno-orbital #app .main{transition:none!important;animation:none!important;scroll-behavior:auto!important;will-change:auto!important}
+}
+
+/* Keep the hover toggle centered over the planet in the compact rail. */
+body.zeno-orbital #app.collapsed .sidebar .collapse-btn{
+  left:50%!important;right:auto!important;transform:translateX(-50%) scale(.92)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand:hover .collapse-btn,
+body.zeno-orbital #app.collapsed .sidebar .brand:focus-within .collapse-btn{
+  transform:translateX(-50%) scale(1)!important;
+}
+
+
+/* ZENO 2.2.3 — precision sidebar alignment, bounded navigation and compact rail. */
+body.zeno-orbital #app .sidebar-nav-scroll{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(133,190,210,.22) transparent;
+}
+body.zeno-orbital #app .sidebar-nav-scroll::-webkit-scrollbar{width:4px}
+body.zeno-orbital #app .sidebar-nav-scroll::-webkit-scrollbar-thumb{background:rgba(133,190,210,.22);border-radius:8px}
+body.zeno-orbital #app .sidebar .nav{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  gap:4px!important;
+  margin:0!important;
+  overflow:visible!important;
+}
+body.zeno-orbital #app .sidebar .nav-label{
+  flex:0 0 auto!important;
+  padding:12px 14px 6px!important;
+  margin:0!important;
+  line-height:1.2!important;
+}
+body.zeno-orbital #app .sidebar .nav-divider{flex:0 0 auto!important;margin:8px 8px 4px!important}
+
+/* Expanded header: planet at left, readable two-line wordmark at right. */
+body.zeno-orbital #app .sidebar .brand{
+  flex:0 0 auto!important;
+  min-height:64px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+  padding:7px 4px 14px!important;
+  text-align:left!important;
+}
+body.zeno-orbital #app .sidebar .brand-mark{
+  flex:0 0 40px!important;
+  width:40px!important;height:40px!important;
+  margin:0!important;padding:0!important;
+  display:grid!important;place-items:center!important;
+}
+body.zeno-orbital #app .sidebar .brand-mark img.v2-brand-planet{
+  width:40px!important;height:40px!important;
+}
+body.zeno-orbital #app .sidebar .brand-copy{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;
+  flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:3px!important;
+  max-width:none!important;overflow:hidden!important;
+  opacity:1!important;transform:none!important;
+}
+body.zeno-orbital #app .sidebar .brand-name{
+  display:block!important;font-size:19px!important;line-height:1.05!important;
+  letter-spacing:.13em!important;white-space:nowrap!important;
+}
+body.zeno-orbital #app .sidebar .brand-sub{
+  display:block!important;font-size:8px!important;line-height:1.2!important;
+  letter-spacing:.08em!important;white-space:nowrap!important;
+  overflow:visible!important;text-overflow:clip!important;
+}
+body.zeno-orbital #app .sidebar .collapse-btn{
+  left:4px!important;right:auto!important;top:7px!important;
+  width:40px!important;height:40px!important;min-width:40px!important;
+  border-radius:50%!important;
+  transform:scale(.92)!important;
+}
+body.zeno-orbital #app .sidebar .brand:hover .collapse-btn,
+body.zeno-orbital #app .sidebar .brand:focus-within .collapse-btn{
+  transform:scale(1)!important;
+}
+
+/* Expanded navigation: icons and labels participate in one horizontal flex row. */
+body.zeno-orbital #app .sidebar .nav-btn{
+  position:relative!important;
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-start!important;
+  gap:12px!important;
+  width:100%!important;min-width:0!important;
+  min-height:44px!important;height:44px!important;
+  box-sizing:border-box!important;
+  padding:10px 14px!important;
+  margin:0!important;
+}
+body.zeno-orbital #app .sidebar .nav-btn .nav-ico{
+  position:static!important;left:auto!important;top:auto!important;
+  display:grid!important;place-items:center!important;
+  flex:0 0 20px!important;width:20px!important;height:20px!important;
+  margin:0!important;padding:0!important;
+  transform:none!important;
+}
+body.zeno-orbital #app .sidebar .nav-btn .nav-ico svg{
+  display:block!important;width:20px!important;height:20px!important;
+}
+body.zeno-orbital #app .sidebar .nav-btn .nav-text{
+  position:static!important;display:block!important;
+  flex:1 1 auto!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;
+  white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  opacity:1!important;transform:none!important;
+}
+body.zeno-orbital #app .sidebar .nav-btn .nav-count{
+  position:static!important;flex:0 0 auto!important;
+  margin:0 0 0 auto!important;
+  transform:none!important;
+}
+body.zeno-orbital #app .sidebar .v2-nav-indicator{
+  left:8px!important;right:8px!important;width:auto!important;margin-left:0!important;
+}
+
+/* The scroll viewport owns all navigation content; the profile dock stays pinned. */
+body.zeno-orbital #app .sidebar .orbital-profile-dock{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  margin-top:8px!important;
+}
+
+/* Collapsed rail: fixed 44px targets, no captions, centered footer controls. */
+body.zeno-orbital #app.collapsed .sidebar .brand{
+  min-height:58px!important;justify-content:center!important;
+  gap:0!important;padding:5px 0 12px!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark{
+  flex:0 0 40px!important;width:40px!important;height:40px!important;
+  margin:0 auto!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark img.v2-brand-planet{
+  width:40px!important;height:40px!important;margin:0 auto!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-copy,
+body.zeno-orbital #app.collapsed .sidebar .orbital-version-pill{
+  display:none!important;width:0!important;max-width:0!important;
+  opacity:0!important;pointer-events:none!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .collapse-btn{
+  left:50%!important;right:auto!important;top:5px!important;
+  width:40px!important;height:40px!important;min-width:40px!important;
+  margin:0!important;border-radius:50%!important;
+  transform:translateX(-50%) scale(.92)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand:hover .collapse-btn,
+body.zeno-orbital #app.collapsed .sidebar .brand:focus-within .collapse-btn{
+  transform:translateX(-50%) scale(1)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .sidebar-nav-scroll{
+  flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .nav-label,
+body.zeno-orbital #app.collapsed .sidebar .nav-divider,
+body.zeno-orbital #app.collapsed .sidebar .nav-btn .nav-text,
+body.zeno-orbital #app.collapsed .sidebar .nav-btn .nav-count,
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-copy{
+  display:none!important;width:0!important;max-width:0!important;
+  margin:0!important;padding:0!important;opacity:0!important;
+  transform:none!important;pointer-events:none!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .nav{
+  gap:4px!important;align-items:center!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn{
+  display:flex!important;flex:0 0 44px!important;
+  width:44px!important;min-width:44px!important;
+  height:44px!important;min-height:44px!important;
+  margin:0 auto!important;padding:0!important;
+  justify-content:center!important;align-items:center!important;gap:0!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn .nav-ico{
+  position:static!important;left:auto!important;top:auto!important;
+  flex:0 0 20px!important;width:20px!important;height:20px!important;
+  margin:0 auto!important;transform:none!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .v2-nav-indicator{
+  left:50%!important;right:auto!important;width:44px!important;height:44px!important;
+  margin-left:-22px!important;border-radius:14px!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-dock{
+  flex-direction:column-reverse!important;
+  justify-content:center!important;align-items:center!important;
+  gap:12px!important;padding:12px 0 2px!important;
+  overflow:visible!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .v2-profile-left{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  justify-content:center!important;margin:0 auto!important;
+  transform:none!important;overflow:visible!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-mark{
+  display:grid!important;width:40px!important;height:40px!important;
+  margin:0 auto!important;border-radius:50%!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .v2-settings-btn{
+  display:grid!important;width:40px!important;height:40px!important;
+  min-width:40px!important;margin:0 auto!important;
+  transform:none!important;border-radius:50%!important;
+}
+@media(max-width:760px){
+  body.zeno-orbital #app .sidebar-nav-scroll{display:contents!important;overflow:visible!important}
+}
+
+
+/* ZENO 2.2.4 — bare collapsed planet / sidebar-toggle crossfade. */
+body.zeno-orbital #app.collapsed .sidebar .brand-mark{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 44px!important;
+  width:44px!important;height:44px!important;
+  margin:0 auto!important;padding:0!important;
+  overflow:visible!important;
+  isolation:isolate;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark img.v2-brand-planet{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:44px!important;height:44px!important;
+  margin:0!important;object-fit:contain!important;
+  opacity:1!important;transform:scale(1)!important;
+  pointer-events:none!important;
+  transition:opacity 160ms ease,transform 180ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark .collapse-btn{
+  position:absolute!important;inset:0!important;
+  display:grid!important;place-items:center!important;
+  width:44px!important;height:44px!important;min-width:44px!important;
+  margin:0!important;padding:0!important;
+  opacity:0!important;transform:scale(.85)!important;
+  pointer-events:none!important;
+  color:#e8fdff!important;
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;border-radius:0!important;
+  outline:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  filter:none!important;
+  transition:opacity 160ms ease,transform 180ms cubic-bezier(.22,1,.36,1)!important;
+  cursor:pointer!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark .collapse-btn:hover,
+body.zeno-orbital #app.collapsed .sidebar .brand-mark .collapse-btn:focus-visible{
+  color:#aafaff!important;
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important;outline:0!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark .collapse-btn svg{
+  display:block!important;width:22px!important;height:22px!important;
+  transform:none!important;
+  filter:drop-shadow(0 0 5px rgba(91,224,229,.35));
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:hover img.v2-brand-planet,
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:focus-within img.v2-brand-planet{
+  opacity:0!important;transform:scale(.85)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:hover .collapse-btn,
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:focus-within .collapse-btn{
+  opacity:1!important;transform:scale(1)!important;pointer-events:auto!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark::after{
+  content:attr(data-tooltip);
+  position:absolute!important;left:calc(100% + 10px)!important;top:50%!important;
+  z-index:50!important;
+  padding:7px 11px!important;
+  border:1px solid rgba(133,211,224,.2)!important;
+  border-radius:999px!important;
+  color:#e8fbff!important;
+  background:rgba(10,22,34,.94)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.24)!important;
+  backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+  font:500 11px/1.2 Inter,system-ui,sans-serif!important;
+  letter-spacing:.01em!important;white-space:nowrap!important;
+  opacity:0!important;pointer-events:none!important;
+  transform:translate3d(-3px,-50%,0)!important;
+  transition:opacity 140ms ease,transform 160ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:hover::after,
+body.zeno-orbital #app.collapsed .sidebar .brand-mark:focus-within::after{
+  opacity:1!important;transform:translate3d(0,-50%,0)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.zeno-orbital #app.collapsed .sidebar .brand-mark img.v2-brand-planet,
+  body.zeno-orbital #app.collapsed .sidebar .brand-mark .collapse-btn,
+  body.zeno-orbital #app.collapsed .sidebar .brand-mark::after{
+    transition:none!important;
+  }
+}
+
+
+/* ZENO 2.2.5 — one real hit target for the planet / PanelLeftOpen hover swap. */
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:44px!important;height:44px!important;min-width:44px!important;flex:0 0 44px!important;
+  margin:0 auto!important;padding:0!important;cursor:pointer!important;
+  color:#e2e8f0!important;background:transparent!important;background-color:transparent!important;
+  border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+  overflow:visible!important;isolation:isolate!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:hover,
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:focus-visible{
+  color:#e2e8f0!important;background:transparent!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle img.v2-brand-planet,
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle img{
+  position:absolute!important;inset:0!important;margin:auto!important;
+  display:block!important;width:44px!important;height:44px!important;object-fit:contain!important;
+  opacity:1!important;transform:scale(1)!important;pointer-events:none!important;
+  transition:opacity 160ms ease,transform 180ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle .sidebar-logo-toggle-icon{
+  position:absolute!important;inset:0!important;margin:auto!important;
+  display:block!important;width:22px!important;height:22px!important;
+  color:#e2e8f0!important;stroke:#e2e8f0!important;z-index:2!important;
+  opacity:0!important;visibility:visible!important;transform:scale(.85)!important;
+  pointer-events:none!important;overflow:visible!important;
+  transition:opacity 160ms ease,transform 180ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:hover img,
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:focus-visible img{
+  opacity:0!important;transform:scale(.85)!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:hover .sidebar-logo-toggle-icon,
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:focus-visible .sidebar-logo-toggle-icon{
+  opacity:1!important;visibility:visible!important;transform:scale(1)!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle::after{
+  content:attr(data-tooltip)!important;position:absolute!important;left:calc(100% + 10px)!important;top:50%!important;
+  z-index:9999!important;padding:7px 11px!important;border:1px solid rgba(133,211,224,.2)!important;
+  border-radius:999px!important;color:#e8fbff!important;background:rgba(10,22,34,.94)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.24)!important;
+  backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+  font:500 11px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.01em!important;white-space:nowrap!important;
+  opacity:0!important;pointer-events:none!important;transform:translate3d(-3px,-50%,0)!important;
+  transition:opacity 140ms ease,transform 160ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:hover::after,
+body.zeno-orbital #app .sidebar .sidebar-logo-toggle:focus-visible::after{
+  opacity:1!important;transform:translate3d(0,-50%,0)!important;
+}
+/* Compact 68px rail: stable icon centers and a footer stack without count badges. */
+body.zeno-orbital #app .sidebar{
+  transition:width 300ms cubic-bezier(.2,0,0,1),min-width 300ms cubic-bezier(.2,0,0,1),
+    max-width 300ms cubic-bezier(.2,0,0,1),flex-basis 300ms cubic-bezier(.2,0,0,1),
+    padding 300ms cubic-bezier(.2,0,0,1),border-radius 300ms cubic-bezier(.2,0,0,1)!important;
+}
+body.zeno-orbital #app.collapsed .sidebar{
+  width:68px!important;min-width:68px!important;max-width:68px!important;flex:0 0 68px!important;
+  overflow:visible!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .brand{width:100%!important;justify-content:center!important;padding:5px 0 12px!important;overflow:visible!important}
+body.zeno-orbital #app.collapsed .sidebar .brand-mark,
+body.zeno-orbital #app.collapsed .sidebar .sidebar-logo-toggle{width:44px!important;height:44px!important;margin:0 auto!important}
+body.zeno-orbital #app.collapsed .sidebar .nav{width:100%!important;align-items:center!important;gap:4px!important}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn{width:44px!important;height:44px!important;min-width:44px!important;margin:0 auto!important;position:relative!important}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn .nav-ico{position:static!important;left:auto!important;right:auto!important;margin:0 auto!important;transform:none!important}
+body.zeno-orbital #app.collapsed .sidebar .nav-btn .nav-count,
+body.zeno-orbital #app.collapsed .sidebar .nav-btn::after{display:none!important;opacity:0!important}
+body.zeno-orbital #app.collapsed .sidebar .v2-nav-indicator{left:50%!important;right:auto!important;width:44px!important;margin-left:-22px!important}
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-dock{
+  display:flex!important;flex-direction:column-reverse!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;padding:12px 0 2px!important;margin:8px auto 0!important;overflow:visible!important;
+}
+body.zeno-orbital #app.collapsed .sidebar .v2-settings-btn,
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-mark{display:grid!important;place-items:center!important;margin:0 auto!important}
+body.zeno-orbital #app.collapsed .sidebar .orbital-profile-mark{width:40px!important;height:40px!important;border-radius:50%!important}
+@media(prefers-reduced-motion:reduce){
+  body.zeno-orbital #app .sidebar .sidebar-logo-toggle img,
+  body.zeno-orbital #app .sidebar .sidebar-logo-toggle-icon,
+  body.zeno-orbital #app .sidebar .sidebar-logo-toggle::after{transition:none!important}
+}
+
+
+
+/* ZENO 2.2.8 — visible in-app service-worker update prompt. */
+.zeno-update-notice{
+  position:relative;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  margin:12px 0 16px;padding:13px 16px;border:1px solid rgba(91,224,229,.28);border-radius:14px;
+  background:linear-gradient(110deg,rgba(20,54,68,.94),rgba(12,26,42,.96));
+  box-shadow:0 12px 30px rgba(0,0,0,.2);color:#e8f7fb;
+}
+.zeno-update-notice[hidden]{display:none!important}
+.zeno-update-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.zeno-update-copy strong{font-size:13px;font-weight:700;letter-spacing:.01em}
+.zeno-update-copy span{font-size:12px;line-height:1.45;color:#b8cbd5}
+.zeno-update-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.zeno-update-actions button{white-space:nowrap}
+@media(max-width:640px){.zeno-update-notice{align-items:flex-start;flex-direction:column}.zeno-update-actions{width:100%;justify-content:flex-end}}
+
+
+/* Preserve the classic ZENO mark while keeping the spring sidebar interaction. */
+body.zeno-orbital #app .brand-mark.v2-sidebar-planet-pulse{animation:zenoBrandPulse .46s cubic-bezier(.22,1,.36,1)}
+@keyframes zenoBrandPulse{0%{transform:scale(1)}45%{transform:scale(1.09)}100%{transform:scale(1)}}
