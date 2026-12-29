@@ -46,9 +46,9 @@ try {
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("orbital-home-dashboard")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.version || "").includes("pre-orbital-interface-theme-restored")) fail("Manifest release identifier was not updated.");
   if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v44-update-prompt-restored")) fail("Service-worker cache key was not bumped.");
+  if (!sw.includes("zeno-app-shell-v45-pre-orbital-interface-theme-restored")) fail("Service-worker cache key was not bumped.");
   if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js?v=1.5.9"')) fail("Experience layer script not linked.");
@@ -104,7 +104,7 @@ try {
   if (!html.includes('src="js/install-gate.js?v=1.5.8"') ||
       !html.includes('src="js/app-experience.js?v=1.5.9"') ||
       !html.includes('src="js/orbital-experience.js?v=1.5.9"') ||
-      !html.includes('src="js/orbital-layout.js?v=2.0.1"')) {
+      !html.includes('src="js/orbital-layout.js?v=1.5.5"')) {
     fail("Versioned cockpit-restoration scripts are not linked.");
   }
   pass("Browser mode retains the Orbital theme, planner enhancements and structural cockpit while reducing continuous effects.");
@@ -313,127 +313,39 @@ try {
   }
   pass("ORBITAL colour system, space identity, 3D motion layer, accessibility and PWA assets are covered.");
 
-  const homeCss = read(path.join(app, "css", "orbital-home.css"));
   const layoutCss = read(path.join(app, "css", "orbital-layout.css"));
   const layoutJs = read(path.join(app, "js", "orbital-layout.js"));
+  const sidebarMotionCss = read(path.join(app, "css", "sidebar-motion.css"));
   if (!html.includes('href="css/orbital-layout.css"') ||
-      !html.includes('src="js/orbital-layout.js?v=2.0.1"') ||
+      !html.includes('src="js/orbital-layout.js?v=1.5.5"') ||
       !sw.includes("./css/orbital-layout.css") ||
-      !sw.includes("./js/orbital-layout.js?v=2.0.1")) fail("ORBITAL cockpit assets are not linked and precached.");
-  for (const feature of ["orbital-dashboard-grid","orbital-support-grid","orbital-project-system","orbital-planner-console","orbital-focus-instrument"]) {
-    if (!layoutJs.includes(feature) && !layoutCss.includes(feature)) fail("Missing structural screen design: " + feature);
-  }
-  if (!layoutCss.includes("grid-template-columns:minmax(0,1.42fr) minmax(320px,.88fr)") ||
+      !sw.includes("./js/orbital-layout.js?v=1.5.5") ||
+      !layoutJs.includes("orbital-dashboard-grid") ||
+      !layoutJs.includes("orbital-project-system") ||
       !layoutCss.includes(".orbital-project-workspace") ||
-      !layoutCss.includes(".orbital-focus-atmosphere") ||
-      !layoutCss.includes("@media(max-width:720px)")) fail("Desktop composition, project workspace, 3D focus scene or responsive layout is missing.");
-  pass("ORBITAL 1.5.1 structural screen composition and responsive cockpit layouts are covered.");
-  if (!html.includes('href="css/orbital-home.css?v=2.0.1"') || !sw.includes("./css/orbital-home.css?v=2.0.1") || !homeCss.includes("--z-glass:") || !homeCss.includes("--z-emerald:") || !homeCss.includes(".orbital-dynamic-island") || !layoutJs.includes("orbital-week-preview") || !layoutJs.includes("Command Center")) fail("ORBITAL OS 2.0 global tokens, Dynamic Island or Home telemetry composition is missing.");
-  pass("ORBITAL OS 2.0 tokens, Dynamic Island and Home dashboard composition are linked.");
-
-  if (!homeCss.includes("#app{") ||
-      !homeCss.includes("display:flex!important") ||
-      !homeCss.includes("position:sticky!important") ||
-      !homeCss.includes("#app[hidden]{display:none!important}") ||
-      !homeCss.includes("width:240px") ||
-      !homeCss.includes("height:calc(100vh - 24px)") ||
-      !homeCss.includes("rgba(11,18,28,.55)") ||
-      !homeCss.includes("backdrop-filter:blur(22px)") ||
-      !homeCss.includes(".orbital-earth-sphere") ||
-      !homeCss.includes("min-height:188px") ||
-      !layoutJs.includes("orbital-earth-sphere") ||
-      !appJs.includes("zeno.sidebar.layout.version")) {
-    fail("ORBITAL shell flow, expanded sidebar default, CSS Earth, focus clearance or glass transparency fix is missing.");
+      layoutJs.includes("Command Center") ||
+      html.includes("orbital-home.css") ||
+      html.includes("orbital-v2.css") ||
+      html.includes("orbital-v2.js")) {
+    fail("Pre-ORBITAL OS 2.0 interface composition or its PWA assets are not restored.");
   }
-  pass("ORBITAL shell flow, expanded sidebar default, atmospheric Earth, focus clearance and glass tokens are covered.");
-
-  const orbitalV2Css = read(path.join(app, "css", "orbital-v2.css"));
-  if (!experience.includes("applyTheme('dark')") ||
-      experience.includes("themeButton.addEventListener('click'") ||
-      !orbitalV2Css.includes("#themeToggle{display:none!important}") ||
-      !orbitalV2Css.includes("#app.collapsed .sidebar") ||
-      !orbitalV2Css.includes("cubic-bezier(.22,1,.36,1)") ||
-      !orbitalV2Css.includes("prefers-reduced-motion:reduce")) {
-    fail("Dark-only mode or animated, accessible collapsible sidebar is missing.");
+  if (!experience.includes("var savedTheme = safeStorageGet('zeno.theme', 'light')") ||
+      !experience.includes("themeButton.addEventListener('click'") ||
+      !sidebarMotionCss.includes("cubic-bezier(.22,1,.36,1)") ||
+      !sidebarMotionCss.includes("#app.collapsed .sidebar") ||
+      !sidebarMotionCss.includes("prefers-reduced-motion:reduce") ||
+      sidebarMotionCss.includes("#themeToggle{display:none!important}") ||
+      !appJs.includes("sidebarToggle?.addEventListener('click'")) {
+    fail("Light/dark theme switching or accessible animated sidebar is missing.");
   }
-  pass("Dark-only theme lock and spring-animated collapsible sidebar are covered.");
-
-  if (!orbitalV2Css.includes("width 300ms cubic-bezier(.2,0,0,1)") ||
-      !orbitalV2Css.includes("#app.collapsed .sidebar{") ||
-      !orbitalV2Css.includes("width:68px!important;min-width:68px!important;max-width:68px!important") ||
-      !orbitalV2Css.includes("opacity 120ms ease,transform 160ms ease") ||
-      !orbitalV2Css.includes("transition-delay:300ms") ||
-      !orbitalV2Css.includes("width:44px!important;height:44px!important") ||
-      !orbitalV2Css.includes("flex-direction:column-reverse!important") ||
-      !orbitalV2Css.includes("v2-sidebar-planet-pulse") ||
-      !orbitalV2Css.includes("prefers-reduced-motion:reduce") ||
-      !appJs.includes("v2-sidebar-planet-pulse")) {
-    fail("Fluid sidebar morph, staggered captions, fixed icon rail, footer stack or reduced-motion support is missing.");
+  if (!html.includes('class="brand-mark" aria-label="ZENO logo"') ||
+      !html.includes('id="themeToggle"') ||
+      !html.includes('id="zenoUpdateNotice"') ||
+      !sidebarMotionCss.includes(".zeno-update-notice[hidden]") ||
+      !sw.includes("zeno-app-shell-v45-pre-orbital-interface-theme-restored")) {
+    fail("Classic ZENO branding, theme control, update prompt or new app-shell cache is missing.");
   }
-  pass("Fluid sidebar morph, tactile planet toggle, fixed icon rail and animated profile stack are covered.");
-
-  const orbitalV2Js = read(path.join(app, "js", "orbital-v2.js"));
-  if (!html.includes('class="sidebar-nav-scroll"') ||
-      !orbitalV2Css.includes(".sidebar-nav-scroll{") ||
-      !orbitalV2Css.includes("overflow-y:auto!important") ||
-      !orbitalV2Css.includes("min-height:0!important") ||
-      !orbitalV2Css.includes("gap:4px!important") ||
-      !orbitalV2Css.includes("gap:12px!important") ||
-      !orbitalV2Css.includes("position:static!important") ||
-      !orbitalV2Css.includes("flex:0 0 20px!important") ||
-      !orbitalV2Css.includes("display:none!important;width:0!important") ||
-      !orbitalV2Css.includes("gap:12px!important;padding:12px 0 2px!important") ||
-      orbitalV2Js.includes("brandSub.textContent = 'ORBITAL OS v2.0'") ||
-      !html.includes('ZENO-V2.2.8-IN-APP-UPDATE-RESTORE') ||
-      !html.includes('orbital-v2.css?v=2.2.10') ||
-      !sw.includes("zeno-app-shell-v44-update-prompt-restored")) {
-    fail("Sidebar icon/text alignment, readable brand, bounded nav scrolling or compact footer alignment is missing.");
-  }
-  pass("ZENO 2.2.3 sidebar alignment, header identity, full navigation scroll and centered collapsed controls are covered.");
-
-  if (!html.includes('class="brand-mark sidebar-logo-toggle collapse-btn" id="collapseBtn"') ||
-      !html.includes('data-tooltip="Open sidebar"') ||
-      !html.includes('class="sidebar-logo-toggle-icon"') ||
-      !html.includes('path d="m8 5 7 7-7 7"') ||
-      !orbitalV2Css.includes('opacity:1!important;transform:scale(1)!important') ||
-      !orbitalV2Css.includes('opacity:0!important;transform:scale(.85)!important') ||
-      !orbitalV2Css.includes('transition:opacity 160ms ease,transform 180ms cubic-bezier(.22,1,.36,1)!important') ||
-      !orbitalV2Css.includes('background:transparent!important;background-color:transparent!important') ||
-      !orbitalV2Css.includes('backdrop-filter:none!important;-webkit-backdrop-filter:none!important') ||
-      !orbitalV2Css.includes('content:attr(data-tooltip)') ||
-      !orbitalV2Css.includes('width:68px!important;min-width:68px!important;max-width:68px!important') ||
-      !orbitalV2Css.includes('width 300ms cubic-bezier(.2,0,0,1)') ||
-      !orbitalV2Css.includes('z-index:9999!important') ||
-      !orbitalV2Css.includes('pointer-events:auto') && !orbitalV2Css.includes('cursor:pointer!important') ||
-      !sw.includes('zeno-app-shell-v44-update-prompt-restored')) {
-    fail("Collapsed planet-to-bare-toggle crossfade, transparent icon surface or Open sidebar tooltip is missing.");
-  }
-  pass("Collapsed planet and bare sidebar-toggle crossfade, transparent hit area and floating tooltip are covered.");
-
-  if (!orbitalV2Css.includes(".sidebar-logo-toggle:hover .sidebar-logo-toggle-icon") ||
-      !orbitalV2Css.includes("pointer-events:auto!important;cursor:pointer!important") ||
-      !orbitalV2Css.includes("stroke:#e2e8f0!important;z-index:2!important") ||
-      !orbitalV2Css.includes("display:block!important;visibility:visible!important;overflow:visible!important") ||
-      !orbitalV2Css.includes("opacity:1!important;") ||
-      !orbitalV2Css.includes("width:68px!important;min-width:68px!important;max-width:68px!important") ||
-      !orbitalV2Css.includes("z-index:9999!important")) {
-    fail("Collapsed logo toggle hit target, visible hover SVG, 68px rail or tooltip stacking is broken.");
-  }
-  pass("ZENO 2.2.6 shared logo-toggle hit target and hover-visible PanelLeftOpen icon are covered.");
-
-  if (!orbitalV2Js.includes("planet.className = 'v2-brand-planet'") ||
-      !orbitalV2Js.includes("brandSub.hidden = true") ||
-      !orbitalV2Css.includes("#app.collapsed .sidebar .brand-mark:hover") ||
-      !orbitalV2Css.includes("background:transparent!important;background-color:transparent!important") ||
-      !orbitalV2Css.includes("width:44px!important;height:44px!important") ||
-      !orbitalV2Css.includes("width:22px!important;height:22px!important;display:block!important") ||
-      !html.includes('src="assets/images/orbital-brand-planet.webp" class="v2-brand-planet"') ||
-      !html.includes('js/orbital-v2.js?v=2.2.2') ||
-      !sw.includes("zeno-app-shell-v44-update-prompt-restored")) {
-    fail("Clean centered collapsed planet, removed ORBITAL subtitle, no-square hover surface or preserved SVG toggle is missing.");
-  }
-  pass("ZENO 2.2.7 clean collapsed planet centering and subtitle removal are covered.");
-
+  pass("Pre-ORBITAL OS 2.0 interface, original light/dark theme, animated sidebar and PWA update flow are covered.");
 
 } catch (error) {
   console.error(error);
