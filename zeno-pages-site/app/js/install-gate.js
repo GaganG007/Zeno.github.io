@@ -89,7 +89,7 @@
   });
   appInstallButton?.addEventListener('click', async () => {
     if (!deferredInstallPrompt) {
-      showInstallHelp('Chrome has not provided a one-click install prompt. Use the browser menu steps below. If Zeno is already installed, launch the existing app from the Windows Start menu.');
+      showInstallHelp('Chrome has not provided a one-click install prompt in this tab. In the browser menu, choose “Open in ZENO” if it is already installed; otherwise choose “Install ZENO” or “Install this site as an app”. A browser may suppress a duplicate install when ZENO is already installed in this browser profile.');
       return;
     }
     const promptEvent = deferredInstallPrompt;
@@ -99,7 +99,7 @@
       promptEvent.prompt();
       const choice = await promptEvent.userChoice;
       if (choice?.outcome === 'accepted') {
-        showInstallHelp('Zeno is being installed. When Chrome finishes, open it from the Start menu or desktop shortcut.');
+        showInstallHelp('ZENO is being installed. When Chrome finishes, open it from the browser’s installed-apps list or app launcher.');
         appInstallButton.textContent = 'Installing…';
       } else {
         showInstallHelp("Installation was cancelled. You can try again from Chrome's app-install option in the browser menu.");
@@ -148,9 +148,9 @@
   });
 
   window.addEventListener('appinstalled', () => {
-    if (status) status.textContent = 'Zeno has been installed. Open it from your desktop or installed-apps menu.';
+    if (status) status.textContent = 'ZENO has been installed. Open it from your browser’s installed-apps list or app launcher.';
     if (appInstallButton) appInstallButton.hidden = true;
-    showInstallHelp('Zeno has been installed. Close this browser tab and launch Zeno from the Windows Start menu or desktop shortcut.');
+    showInstallHelp('ZENO has been installed. Close this tab and open ZENO from your browser’s installed-apps list or app launcher.');
     if (installButton) {
       installButton.textContent = 'Zeno installed';
       installButton.disabled = true;
