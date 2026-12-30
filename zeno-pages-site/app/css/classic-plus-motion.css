@@ -1,0 +1,71 @@
+/* ZENO 2.4.0 — Classic-Plus motion system.
+   Purposeful, brief transitions inspired by native iOS interaction patterns.
+   Animate transform/opacity for view feedback; keep layout and data logic untouched. */
+:root{
+  --zeno-motion-ease:cubic-bezier(.2,.8,.2,1);
+  --zeno-motion-spring:cubic-bezier(.22,1,.36,1);
+  --zeno-motion-fast:150ms;
+  --zeno-motion-ui:210ms;
+  --zeno-motion-view:240ms;
+}
+body.zeno-ember #app .nav-btn,
+body.zeno-ember #app .btn,
+body.zeno-ember #app .ghost-btn,
+body.zeno-ember #app .quick-action,
+body.zeno-ember #app .tool-btn,
+body.zeno-ember #app .icon-btn{
+  transition:color var(--zeno-motion-fast) ease,
+    background-color var(--zeno-motion-ui) var(--zeno-motion-ease),
+    border-color var(--zeno-motion-ui) var(--zeno-motion-ease),
+    box-shadow var(--zeno-motion-ui) var(--zeno-motion-ease),
+    transform var(--zeno-motion-fast) var(--zeno-motion-ease);
+}
+body.zeno-ember #app .nav-btn:active,
+body.zeno-ember #app .quick-action:active,
+body.zeno-ember #app .tool-btn:active,
+body.zeno-ember #app .icon-btn:active{transform:scale(.975)}
+body.zeno-ember #app .btn:active,
+body.zeno-ember #app .ghost-btn:active{transform:translateY(1px) scale(.985)}
+body.zeno-ember #app .view.active{
+  animation:zeno-classic-view-in var(--zeno-motion-view) var(--zeno-motion-ease) both;
+}
+@keyframes zeno-classic-view-in{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+body.zeno-ember #app .task-check{
+  transition:background-color var(--zeno-motion-fast) ease,
+    border-color var(--zeno-motion-fast) ease,
+    color var(--zeno-motion-fast) ease,
+    transform var(--zeno-motion-fast) var(--zeno-motion-ease);
+}
+body.zeno-ember #app .task-check:active{transform:scale(.94)}
+body.zeno-ember #app .task-check .task-check-icon path{
+  transition:stroke-dashoffset 180ms var(--zeno-motion-ease);
+}
+body.zeno-ember #app .collapse-btn{
+  color:var(--zeno-muted)!important;
+  border-color:var(--zeno-border)!important;
+  background:var(--zeno-surface)!important;
+}
+body.zeno-ember #app .collapse-btn:hover{
+  color:var(--zeno-accent)!important;
+  border-color:var(--zeno-accent)!important;
+  background:var(--zeno-task)!important;
+}
+body.zeno-ember #app .collapse-btn svg{transition:transform 280ms var(--zeno-motion-spring)}
+body.zeno-ember,
+body.zeno-ember #app .sidebar,
+body.zeno-ember #app .topbar,
+body.zeno-ember #app .card,
+body.zeno-ember #app .panel{
+  transition:background-color 220ms var(--zeno-motion-ease),
+    border-color 220ms var(--zeno-motion-ease),color 180ms ease;
+}
+@media (prefers-reduced-motion: reduce){
+  body.zeno-ember #app *,
+  body.zeno-ember #app *::before,
+  body.zeno-ember #app *::after{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important;
+  }
+}

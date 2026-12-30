@@ -46,10 +46,10 @@ try {
     pass("Every service-worker precache asset exists.");
   }
 
-  if (!String(manifest.version || "").includes("pre-orbital-interface-theme-restored")) fail("Manifest release identifier was not updated.");
-  if (!String(manifest.theme_color || "").toLowerCase().includes("07101d")) fail("Manifest theme colour is not the new light theme.");
-  if (!sw.includes("zeno-app-shell-v45-pre-orbital-interface-theme-restored")) fail("Service-worker cache key was not bumped.");
-  if (!html.includes('class="zeno-ember zeno-orbital"')) fail("Light theme body class missing.");
+  if (!String(manifest.version || "").includes("forest-sage-classic-plus")) fail("Manifest release identifier was not updated.");
+  if (!String(manifest.theme_color || "").toLowerCase().includes("efece6")) fail("Manifest theme colour is not the new light theme.");
+  if (!sw.includes("zeno-app-shell-v46-forest-sage-classic-plus")) fail("Service-worker cache key was not bumped.");
+  if (!html.includes('class="zeno-ember"') || html.includes("zeno-orbital")) fail("Forest Sage body class must be active without Orbital.");
   if (!html.includes('href="css/ember-theme.css"')) fail("New theme stylesheet not linked.");
   if (!html.includes('src="js/app-experience.js?v=1.5.9"')) fail("Experience layer script not linked.");
   if (!html.includes('src="js/app.js?v=1.6.2"') ||
@@ -88,26 +88,15 @@ try {
   pass("Desktop browser mode exposes a direct PWA install control and menu fallback.");
 
   const appExperience = read(path.join(app, "js", "app-experience.js"));
-  const orbitalExperience = read(path.join(app, "js", "orbital-experience.js"));
-  const orbitalLayout = read(path.join(app, "js", "orbital-layout.js"));
   if (!installGate.includes("window.ZENO_BROWSER_MODE = isDesktopPlatform && !isStandalone;") ||
-      appExperience.includes("window.ZENO_BROWSER_MODE === true) return;") ||
-      orbitalExperience.includes("window.ZENO_BROWSER_MODE === true) return;") ||
-      orbitalLayout.includes("window.ZENO_BROWSER_MODE===true")) {
-    fail("The browser fallback must retain the core orbital theme and structural cockpit.");
+      !installGate.includes("window.ZENO_ALLOW_WORKSPACE = workspaceAllowed;") ||
+      !appExperience.includes("var savedTheme = safeStorageGet('zeno.theme', 'light')") ||
+      !appExperience.includes("themeButton.addEventListener('click'")) {
+    fail("Browser/standalone workspace access or persistent Light/Dark theme control is missing.");
   }
-  if (!orbitalExperience.includes("if (!window.ZENO_BROWSER_MODE) {") ||
-      !orbitalLayout.includes("Compose the screen structure once") ||
-      orbitalLayout.includes("new MutationObserver(run)")) {
-    fail("Browser-mode motion reduction or one-time cockpit composition is missing.");
-  }
-  if (!html.includes('src="js/install-gate.js?v=1.5.8"') ||
-      !html.includes('src="js/app-experience.js?v=1.5.9"') ||
-      !html.includes('src="js/orbital-experience.js?v=1.5.9"') ||
-      !html.includes('src="js/orbital-layout.js?v=1.5.5"')) {
-    fail("Versioned cockpit-restoration scripts are not linked.");
-  }
-  pass("Browser mode retains the Orbital theme, planner enhancements and structural cockpit while reducing continuous effects.");
+  pass("Browser and standalone access retain the workspace and persistent Forest Sage themes.");
+
+
 
 
   const taskSchedule = read(path.join(app, "js", "task-schedule.js"));
@@ -171,7 +160,7 @@ try {
   }
   pass("Goal repeat weekday choices have responsive Forest Sage styling.");
 
-  if (!html.includes('content="ZENO-V2.3.0-PRE-ORBITAL-INTERFACE-THEME-RESTORE"')) fail("App build tag does not match the sidebar alignment release.");
+  if (!html.includes('content="ZENO-V2.4.0-FOREST-SAGE-CLASSIC-PLUS"')) fail("App build tag does not match the Forest Sage Classic-Plus release.");
   if (!appJs.includes("function renderPlannerWithFiltersV120") ||
       !appJs.includes("plannerQueryV120") ||
       !appJs.includes("plannerScopeV120") ||
@@ -280,72 +269,58 @@ try {
 
 
 
-  if (orbitalExperience.includes("document.head.appendChild(orbitalLink)") ||
-      !orbitalExperience.includes("document.head.insertBefore(orbitalLink, workspaceTheme.nextElementSibling)") ||
-      !orbitalExperience.includes("orbitalHeadObserver.disconnect()")) {
-    fail("ORBITAL head observer must place its stylesheet adjacent to the workspace theme and disconnect.");
-  }
-  pass("ORBITAL head observer reorders its stylesheet once and cannot retrigger itself indefinitely.");
-
-  const orbitalCss = read(path.join(app, "css", "orbital-theme.css"));
-  const orbitalJs = read(path.join(app, "js", "orbital-experience.js"));
-  const orbitalSpec = read(path.resolve("ORBITAL-DESIGN-SYSTEM.md"));
-  if (!html.includes('href="css/orbital-theme.css"') ||
-      !html.includes('src="js/orbital-experience.js?v=1.5.9"') ||
-      !sw.includes("./css/orbital-theme.css") ||
-      !sw.includes("./js/orbital-experience.js?v=1.5.9")) {
-    fail("ORBITAL theme assets are not linked and precached.");
-  }
-  if (!orbitalCss.includes("--o-accent:#86d9ff") ||
-      !orbitalCss.includes(".orbital-hero-scene") ||
-      !orbitalCss.includes("prefers-reduced-motion")) {
-    fail("ORBITAL visual tokens, 3D hero or reduced-motion rules are missing.");
-  }
-  if (!orbitalJs.includes("orbital-starfield") ||
-      !orbitalJs.includes("ORBITAL / MISSION CONTROL") ||
-      !orbitalJs.includes("project-workspace-v12-theme")) {
-    fail("ORBITAL scene, navigation identity or async workspace cascade integration is missing.");
-  }
-  if (!orbitalSpec.includes("## 1. Brand foundation") ||
-      !orbitalSpec.includes("## 6. Motion language") ||
-      !orbitalSpec.includes("## 9. Accessibility and performance")) {
-    fail("ORBITAL design system specification is incomplete.");
-  }
-  pass("ORBITAL colour system, space identity, 3D motion layer, accessibility and PWA assets are covered.");
-
-  const layoutCss = read(path.join(app, "css", "orbital-layout.css"));
-  const layoutJs = read(path.join(app, "js", "orbital-layout.js"));
   const sidebarMotionCss = read(path.join(app, "css", "sidebar-motion.css"));
-  if (!html.includes('href="css/orbital-layout.css"') ||
-      !html.includes('src="js/orbital-layout.js?v=1.5.5"') ||
-      !sw.includes("./css/orbital-layout.css") ||
-      !sw.includes("./js/orbital-layout.js?v=1.5.5") ||
-      !layoutJs.includes("orbital-dashboard-grid") ||
-      !layoutJs.includes("orbital-project-system") ||
-      !layoutCss.includes(".orbital-project-workspace") ||
-      layoutJs.includes("Command Center") ||
-      html.includes("orbital-home.css") ||
-      html.includes("orbital-v2.css") ||
-      html.includes("orbital-v2.js")) {
-    fail("Pre-ORBITAL OS 2.0 interface composition or its PWA assets are not restored.");
+  const classicPlusMotionCss = read(path.join(app, "css", "classic-plus-motion.css"));
+  if (html.includes("zeno-orbital") || html.includes("orbital-theme.css") ||
+      html.includes("orbital-layout.css") || html.includes("orbital-experience.js") ||
+      html.includes("orbital-layout.js")) {
+    fail("Forest Sage build must not load the ORBITAL visual or structural layers.");
+  }
+  if (!html.includes('class="zeno-ember"') ||
+      !html.includes('href="css/ember-theme.css"') ||
+      !html.includes('href="css/polish-1.4.1.css"') ||
+      !html.includes('href="css/classic-plus-motion.css?v=2.4.0"') ||
+      !html.includes('id="themeToggle"')) {
+    fail("Forest Sage/Crisp visual layers or theme control are missing.");
+  }
+  if (html.includes("wallpaperLayer") || html.includes("wallpaperVideo") ||
+      sw.includes("wallpaper") || appJs.includes("WALLPAPER_MAP") ||
+      appJs.includes("function applyWallpaper")) {
+    fail("Live wallpaper markup, runtime or precache references must remain removed.");
+  }
+  if (!sidebarMotionCss.includes("body.zeno-ember #app .sidebar") ||
+      !sidebarMotionCss.includes("#app.collapsed .sidebar") ||
+      !sidebarMotionCss.includes("prefers-reduced-motion:reduce") ||
+      !classicPlusMotionCss.includes("cubic-bezier(.2,.8,.2,1)") ||
+      !classicPlusMotionCss.includes("transform") ||
+      !classicPlusMotionCss.includes("opacity") ||
+      !classicPlusMotionCss.includes("prefers-reduced-motion: reduce")) {
+    fail("Classic-Plus motion or reduced-motion support is missing.");
+  }
+  if (!appJs.includes("zenoStreakOuter") || !appJs.includes("zenoStreakInner") ||
+      !themeCss.includes(".streak-flame") || !html.includes('id="streakFlame"')) {
+    fail("The visible warm streak flame is not present.");
+  }
+  const classicFeatures = ["quickCaptureForm","commandBtn","commandInput","endDayReviewBtn","plannerAddTask","view-planner","view-insights"];
+  for (const id of classicFeatures) {
+    if (!html.includes('id="' + id + '"')) fail("Classic workflow feature missing: " + id);
   }
   if (!experience.includes("var savedTheme = safeStorageGet('zeno.theme', 'light')") ||
       !experience.includes("themeButton.addEventListener('click'") ||
-      !sidebarMotionCss.includes("cubic-bezier(.22,1,.36,1)") ||
-      !sidebarMotionCss.includes("#app.collapsed .sidebar") ||
-      !sidebarMotionCss.includes("prefers-reduced-motion:reduce") ||
-      sidebarMotionCss.includes("#themeToggle{display:none!important}") ||
-      !appJs.includes("sidebarToggle?.addEventListener('click'")) {
-    fail("Light/dark theme switching or accessible animated sidebar is missing.");
+      !html.includes('id="zenoUpdateNotice"') ||
+      !sw.includes("zeno-app-shell-v46-forest-sage-classic-plus") ||
+      !sw.includes("./css/classic-plus-motion.css?v=2.4.0")) {
+    fail("Persistent themes, the update prompt or versioned Classic-Plus PWA cache are missing.");
   }
   if (!html.includes('class="brand-mark" aria-label="ZENO logo"') ||
       !html.includes('id="themeToggle"') ||
-      !html.includes('id="zenoUpdateNotice"') ||
-      !sidebarMotionCss.includes(".zeno-update-notice[hidden]") ||
-      !sw.includes("zeno-app-shell-v45-pre-orbital-interface-theme-restored")) {
-    fail("Classic ZENO branding, theme control, update prompt or new app-shell cache is missing.");
+      !html.includes('id="zenoUpdateNow"') ||
+      !manifest.version.includes("forest-sage-classic-plus")) {
+    fail("Classic branding, theme/update controls or release metadata are missing.");
   }
-  pass("Pre-ORBITAL OS 2.0 interface, original light/dark theme, animated sidebar and PWA update flow are covered.");
+  pass("Forest Sage/Crisp, flame streak, backgrounds-off, workflow features, reduced-motion and PWA update flow are covered.");
+
+
 
 } catch (error) {
   console.error(error);
