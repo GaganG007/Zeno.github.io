@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07101D",
-  "theme_color": "#07101D",
+  "background_color": "#EFECE6",
+  "theme_color": "#EFECE6",
   "orientation": "any",
   "categories": [
     "productivity",
@@ -33,5 +33,5 @@
       "purpose": "maskable"
     }
   ],
-  "version": "2.3.0-pre-orbital-interface-theme-restored"
+  "version": "2.4.0-forest-sage-classic-plus"
 }
